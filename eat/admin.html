@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>訂餐管理｜減廢嘉eat點</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+:root{--g:#0b84cf;--g2:#e5f4fe;--g3:#bfe3fb;--t:#239693;--t2:#e0f3f2;--o:#e0606a;--o2:#fdeced;--y:#f5a84a;--cream:#fff4df;--ink:#3a2e2a;--mute:#8a7b74;--line:#efe4d8;--bg:#fffaf3;--r:14px;--red:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:16px;line-height:1.5;background-color:var(--bg);background-image:linear-gradient(rgba(249,194,120,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(249,194,120,.22) 1px,transparent 1px);background-size:22px 22px;}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+.top{background:linear-gradient(135deg,#0b84cf,#239693);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:18px}
+.top .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.dpick{display:flex;align-items:center;gap:8px;margin-top:10px}
+.dpick input{background:#fff;border:0;border-radius:10px;padding:8px 10px;color:var(--ink)}
+.dpick .st{font-size:13px;padding:3px 10px;border-radius:99px;font-weight:700}
+.st.pub{background:#d8f3f1;color:#14605e}
+.st.draft{background:#ffe3b8;color:#7a4a10}
+.st.none{background:rgba(255,255,255,.2);color:#fff}
+.tabs{display:flex;margin-top:10px}
+.tabs button{flex:1;padding:10px 0 12px;color:#fff;opacity:.65;font-weight:600;border-bottom:3px solid transparent}
+.tabs button.on{opacity:1;border-color:#f9c278}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+.card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(120,80,40,.08);border:1px solid #f6ece0}
+.card h3{margin:0 0 10px;font-size:16px}
+.in{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.in:focus{border-color:var(--g)}
+label.f{display:block;margin-bottom:10px}
+label.f span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.btn{background:var(--g);color:#fff;font-weight:700;padding:11px 18px;border-radius:99px;white-space:nowrap}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.o{background:var(--o)}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn.red{background:#fff;color:var(--red);border:1.5px solid #e8b4ad}
+.shopc{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fcfdfc}
+.shopc .sh{display:flex;gap:8px;margin-bottom:8px}
+.shopc .sh .in{font-weight:700}
+.irow{display:flex;gap:8px;margin-bottom:6px;align-items:center}
+.irow .in.n{flex:1}
+.irow .in.p{width:92px;text-align:right}
+.x{width:34px;height:34px;border-radius:8px;color:var(--mute);font-size:20px;flex:none}
+.x:hover{background:#f3e3e1;color:var(--red)}
+.addi{color:var(--g);font-weight:700;font-size:14px;padding:6px 2px}
+.actions{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:6}
+.actions .in-w{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.actions .btn{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share{background:var(--cream);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:12px;padding:10px;text-align:center;border:1px solid #f6ece0}
+.stat small{display:block;color:var(--mute);font-size:12px}
+.stat b{font-size:20px}
+.stat.o b{color:var(--o)}
+.stat.g b{color:var(--t)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.filters button{padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;white-space:nowrap;font-weight:600}
+.filters button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.ord{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;border-left:5px solid var(--o);box-shadow:0 1px 3px rgba(120,80,40,.08)}
+.ord.paid{border-color:var(--t)}
+.ord.cx{opacity:.5;border-color:#ccc}
+.ord .m{flex:1;min-width:0}
+.ord .nm{font-weight:800;font-size:17px}
+.ord .nm small{font-weight:600;color:var(--mute);font-size:13px;margin-left:6px}
+.ord .dt{font-size:14px;margin-top:2px}
+.ord .nt{font-size:13px;color:#8a5a2b;background:var(--cream);display:inline-block;border-radius:6px;padding:1px 6px;margin-top:4px}
+.ord .ph{font-size:13px;color:var(--mute)}
+.ord .ph a{color:var(--mute)}
+.ord .r{text-align:right;flex:none}
+.ord .amt{font-weight:800;font-size:18px;margin-bottom:6px}
+.pay{min-width:92px;padding:10px 12px;border-radius:10px;font-weight:800;border:2px solid var(--o);color:var(--o);background:#fff}
+.ord.paid .pay{background:var(--t);border-color:var(--t);color:#fff}
+.more{font-size:12px;color:var(--mute);text-decoration:underline;margin-top:6px;display:block;margin-left:auto}
+.unitc{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+.sumt{width:100%;border-collapse:collapse;font-size:15px}
+.sumt td{padding:7px 0;border-bottom:1px solid #f0f3f1}
+.sumt td.q{text-align:center;font-weight:800;width:60px}
+.sumt td.a{text-align:right;width:80px}
+.sumt tr.t td{font-weight:800;border:0}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.login{max-width:360px;margin:80px auto;padding:0 16px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#24332b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}
+#toast.show{opacity:1}
+.spin{width:28px;height:28px;border:3px solid var(--g3);border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.hint{font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal[hidden]{display:none}
+.sheet{background:#fff;width:100%;max-width:420px;border-radius:16px;padding:18px}
+.sheet h2{margin:0 0 10px;font-size:18px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="app"><div class="login"><img alt="辦公室減廢嘉eat點" style="width:100%;border-radius:14px;margin-bottom:12px;display:block" src="kv.webp"><div class="card"><h3>訂餐管理</h3>
+  <label class="f"><span>管理密碼</span><input class="in" id="pw" type="password" autocomplete="current-password"></label>
+  <button class="btn" style="width:100%" id="btnLogin">進入</button></div></div></div>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+const WD = '日一二三四五六';
+const S = { pw: '', ov: null, date: '', day: null, tab: 'menu', shops: [], dirty: false, filter: '全部', unpaidOnly: false };
+
+function api(fn, ...a) {
+  if (window.__mock) return new Promise((res, rej) => setTimeout(() => { try { res(window.__mock[fn](...a)); } catch (e) { rej(e); } }, 120));
+  if (!window.EAT_API) return Promise.reject(new Error('後台還沒連接（config.js 未設定）'));
+  return fetch(window.EAT_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: a }) })
+    .then(r => r.json())
+    .then(j => { if (!j.ok) throw new Error(j.error); return j.data; })
+    .catch(e => { throw (e instanceof TypeError ? new Error('連線失敗，請稍後再試') : e); });
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const errMsg = e => (e && e.message ? e.message : String(e)).replace(/^(Error|Exception):\s*/, '');
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600); }
+function fmtD(s) { const [y, m, d] = s.split('-').map(Number); return m + '/' + d + '（' + WD[new Date(y, m - 1, d).getDay()] + '）'; }
+function ymd(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+function shiftWork(s, dir) { const [y, m, d] = s.split('-').map(Number); const dt = new Date(y, m - 1, d); do { dt.setDate(dt.getDate() + dir); } while (dt.getDay() === 0 || dt.getDay() === 6); return ymd(dt); }
+function modal(h) { $('#sheet').innerHTML = h; $('#modal').hidden = false; }
+function closeModal() { $('#modal').hidden = true; }
+function copy(t) {
+  const done = () => toast('已複製');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t));
+  else fallbackCopy(t);
+}
+function fallbackCopy(t) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('已複製'); } catch (e) { toast('請手動複製'); } ta.remove(); }
+
+/* ── 登入 ── */
+function login(pw) {
+  $('#btnLogin') && ($('#btnLogin').disabled = true);
+  api('adminLogin', pw).then(ov => {
+    S.pw = pw; S.ov = ov;
+    try { sessionStorage.setItem('eat_pw', pw); } catch (e) {}
+    S.date = shiftWork(ymd(new Date()), 1);
+    shell(); loadDay();
+  }).catch(e => { toast(errMsg(e)); $('#btnLogin') && ($('#btnLogin').disabled = false); });
+}
+$('#btnLogin').onclick = () => login($('#pw').value);
+$('#pw').onkeydown = e => { if (e.key === 'Enter') login($('#pw').value); };
+try { const p = sessionStorage.getItem('eat_pw'); if (p) login(p); } catch (e) {}
+
+/* ── 外框 ── */
+function shell() {
+  $('#app').innerHTML =
+    '<header class="top"><div class="row"><h1>減廢嘉eat點・訂餐管理</h1><button class="btn sm ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" id="btnRe">重新整理</button></div>' +
+    '<div class="dpick"><span style="font-size:14px">用餐日</span><input type="date" id="dIn" value="' + S.date + '"><span class="st none" id="dSt">—</span></div>' +
+    '<nav class="tabs"><button data-t="menu">菜單公告</button><button data-t="orders">收款</button><button data-t="call">叫餐統計</button></nav></header>' +
+    '<div class="wrap" id="main"></div><div class="actions" id="act" hidden></div>';
+  $('#dIn').onchange = e => {
+    if (S.dirty && !confirmLeave()) { e.target.value = S.date; return; }
+    S.date = e.target.value; loadDay();
+  };
+  $('#btnRe').onclick = () => loadDay();
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); });
+}
+function confirmLeave() { return window.confirm('菜單還沒儲存，確定要離開？'); }
+
+function loadDay() {
+  if (!S.date) return;
+  $('#main').innerHTML = '<div class="spin"></div>'; $('#act').hidden = true;
+  api('adminGetDay', S.pw, S.date).then(d => {
+    S.day = d; S.dirty = false;
+    S.shops = d.shops.length ? JSON.parse(JSON.stringify(d.shops)) : [{ name: '', items: [{ name: '', price: '' }] }];
+    S.deadline = d.pub ? d.pub.deadline : shiftWork(S.date, -1) + ' ' + S.ov.defaultDeadline;
+    S.note = d.pub ? d.pub.note : '';
+    render();
+  }).catch(e => { $('#main').innerHTML = '<div class="empty">' + esc(errMsg(e)) + '</div>'; });
+}
+
+function render() {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
+  const p = S.day && S.day.pub, st = $('#dSt');
+  st.className = 'st ' + (!p ? 'none' : p.status === '已公告' ? 'pub' : 'draft');
+  st.textContent = !p ? '未建立' : p.status;
+  if (S.tab === 'menu') renderMenu(); else if (S.tab === 'orders') renderOrders(); else renderCall();
+}
+
+/* ── 菜單公告 ── */
+function renderMenu() {
+  const p = S.day.pub, pub = p && p.status === '已公告';
+  let h = '<div class="card"><div class="grid2"><label class="f"><span>訂餐截止時間</span><input class="in" type="datetime-local" id="mDl" value="' + S.deadline.replace(' ', 'T') + '"></label>' +
+    '<label class="f"><span>從其他日期複製菜單</span><div style="display:flex;gap:6px"><input class="in" type="date" id="cpD" value="' + shiftWork(S.date, -1) + '"><button class="btn sm ghost" id="btnCp">複製</button></div></label></div>' +
+    '<label class="f" style="margin:0"><span>公告說明（選填，顯示在點餐頁最上面）</span><input class="in" id="mNote" maxlength="200" placeholder="例：今天第二家是麵食，記得帶餐盒" value="' + esc(S.note) + '"></label></div>';
+
+  if (pub) {
+    const txt = '【減廢嘉eat點】' + fmtD(S.date) + ' 菜單已公告，' + fmtD(p.deadline.split(' ')[0]) + p.deadline.split(' ')[1] + ' 前點餐：\n' + location.href.replace(/admin\.html.*$/, '');
+    h += '<div class="card"><h3>公告文字（貼到 LINE 群組）</h3><div class="share" id="shareTxt">' + esc(txt) + '</div><button class="btn sm" id="btnShare">複製公告文字</button></div>';
+  }
+
+  h += '<div class="card"><h3>店家與品項</h3><div id="shops">';
+  S.shops.forEach((s, si) => {
+    h += '<div class="shopc"><div class="sh"><input class="in" data-s="' + si + '" data-f="shop" placeholder="店家名稱" value="' + esc(s.name) + '"><button class="x" data-rs="' + si + '" title="刪除店家">×</button></div>';
+    s.items.forEach((it, ii) => {
+      h += '<div class="irow"><input class="in n" data-s="' + si + '" data-i="' + ii + '" data-f="name" placeholder="品項" value="' + esc(it.name) + '">' +
+        '<input class="in p" data-s="' + si + '" data-i="' + ii + '" data-f="price" type="number" inputmode="numeric" min="0" placeholder="價格" value="' + esc(it.price) + '">' +
+        '<button class="x" data-rs="' + si + '" data-ri="' + ii + '" title="刪除">×</button></div>';
+    });
+    h += '<button class="addi" data-ai="' + si + '">＋ 加品項</button></div>';
+  });
+  h += '</div><button class="btn sm ghost" id="btnAddShop">＋ 加店家</button></div>';
+  if (S.day.orders.some(o => !o.cancel)) h += '<p class="hint">已經有人點餐；改價格不會影響已送出的訂單金額。</p>';
+  $('#main').innerHTML = h;
+
+  $('#act').hidden = false;
+  $('#act').innerHTML = '<div class="in-w">' + (pub ? '<button class="btn ghost" id="btnDraft">撤回公告</button><button class="btn" id="btnPub">儲存更新</button>'
+    : '<button class="btn ghost" id="btnDraft">存草稿</button><button class="btn o" id="btnPub">儲存並公告</button>') + '</div>';
+
+  $('#main').oninput = e => {
+    const t = e.target; S.dirty = true;
+    if (t.id === 'mDl') { S.deadline = t.value.replace('T', ' '); return; }
+    if (t.id === 'mNote') { S.note = t.value; return; }
+    if (t.dataset.f === 'shop') S.shops[+t.dataset.s].name = t.value;
+    else if (t.dataset.f) S.shops[+t.dataset.s].items[+t.dataset.i][t.dataset.f] = t.value;
+  };
+  $('#main').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ai != null) { S.shops[+b.dataset.ai].items.push({ name: '', price: '' }); S.dirty = true; renderMenu(); focusLast(+b.dataset.ai); }
+    else if (b.dataset.ri != null) { S.shops[+b.dataset.rs].items.splice(+b.dataset.ri, 1); S.dirty = true; renderMenu(); }
+    else if (b.dataset.rs != null) { if (!S.shops[+b.dataset.rs].items.some(i => i.name) || confirm('刪除整家店？')) { S.shops.splice(+b.dataset.rs, 1); S.dirty = true; renderMenu(); } }
+    else if (b.id === 'btnAddShop') { S.shops.push({ name: '', items: [{ name: '', price: '' }] }); S.dirty = true; renderMenu(); }
+    else if (b.id === 'btnShare') copy($('#shareTxt').textContent);
+    else if (b.id === 'btnCp') copyFrom($('#cpD').value);
+  };
+  $('#btnDraft').onclick = () => save('草稿');
+  $('#btnPub').onclick = () => save('已公告');
+}
+function focusLast(si) { const r = document.querySelectorAll('.shopc')[si].querySelectorAll('.in.n'); r[r.length - 1].focus(); }
+
+function copyFrom(d) {
+  if (!d) return;
+  api('adminGetDay', S.pw, d).then(x => {
+    if (!x.shops.length) { toast(fmtD(d) + ' 沒有菜單'); return; }
+    S.shops = JSON.parse(JSON.stringify(x.shops)); S.dirty = true; renderMenu(); toast('已複製 ' + fmtD(d) + ' 的菜單，記得儲存');
+  }).catch(e => toast(errMsg(e)));
+}
+
+function save(status) {
+  const btns = document.querySelectorAll('#act .btn'); btns.forEach(b => b.disabled = true);
+  api('adminSaveMenu', S.pw, { date: S.date, deadline: S.deadline, note: S.note, status, shops: S.shops })
+    .then(d => {
+      S.day = d; S.dirty = false;
+      S.shops = d.shops.length ? JSON.parse(JSON.stringify(d.shops)) : [{ name: '', items: [{ name: '', price: '' }] }];
+      toast(status === '已公告' ? '已公告，同仁現在看得到' : '已存草稿（同仁看不到）');
+      render(); window.scrollTo(0, 0);
+    })
+    .catch(e => { toast(errMsg(e)); btns.forEach(b => b.disabled = false); });
+}
+
+/* ── 收款 ── */
+function renderOrders() {
+  $('#act').hidden = true;
+  const all = S.day.orders, live = all.filter(o => !o.cancel);
+  const due = live.reduce((a, o) => a + o.amt, 0), got = live.filter(o => o.paid).reduce((a, o) => a + o.amt, 0);
+  let h = '<div class="stats"><div class="stat"><small>訂單</small><b>' + live.length + '</b></div><div class="stat"><small>應收</small><b>$' + due + '</b></div>' +
+    '<div class="stat g"><small>已收</small><b>$' + got + '</b></div><div class="stat o"><small>未收</small><b>$' + (due - got) + '</b></div></div>';
+  const units = ['全部'].concat(S.ov.units);
+  h += '<div class="filters">' + units.map(u => '<button data-fu="' + esc(u) + '" class="' + (S.filter === u ? 'on' : '') + '">' + esc(u) + '</button>').join('') +
+    '<button data-up="1" class="' + (S.unpaidOnly ? 'on' : '') + '">只看未收</button></div>';
+  if (!all.length) h += '<div class="card empty">這天還沒有人點餐</div>';
+  const list = all.filter(o => (S.filter === '全部' || o.unit === S.filter) && (!S.unpaidOnly || (!o.paid && !o.cancel)));
+  const groups = {};
+  list.forEach(o => (groups[o.unit] = groups[o.unit] || []).push(o));
+  Object.keys(groups).sort((a, b) => S.ov.units.indexOf(a) - S.ov.units.indexOf(b)).forEach(u => {
+    const g = groups[u].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+    h += '<div class="unitc">' + esc(u) + '（' + g.filter(o => !o.cancel).length + '）</div>';
+    g.forEach(o => {
+      h += '<div class="ord ' + (o.cancel ? 'cx' : o.paid ? 'paid' : '') + '"><div class="m"><div class="nm">' + esc(o.name) + '<small>' + esc(o.time.slice(11)) + '</small></div>' +
+        '<div class="dt">' + esc(o.lines.length ? o.lines.map(x => x.item + '×' + x.qty).join('、') : o.detail) + '</div>' +
+        (o.note ? '<div class="nt">' + esc(o.note) + '</div>' : '') +
+        '<div class="ph"><a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div></div>' +
+        '<div class="r"><div class="amt">$' + o.amt + '</div>' +
+        (o.cancel ? '<button class="btn sm ghost" data-rc="' + esc(o.id) + '">恢復</button>'
+          : '<button class="pay" data-pay="' + esc(o.id) + '">' + (o.paid ? '已收 ✓' : '未收') + '</button><button class="more" data-cx="' + esc(o.id) + '">取消訂單</button>') +
+        '</div></div>';
+    });
+  });
+  $('#main').innerHTML = h;
+  $('#main').oninput = null;
+  $('#main').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fu != null) { S.filter = b.dataset.fu; renderOrders(); }
+    else if (b.dataset.up) { S.unpaidOnly = !S.unpaidOnly; renderOrders(); }
+    else if (b.dataset.pay) togglePaid(b.dataset.pay);
+    else if (b.dataset.cx) setCancel(b.dataset.cx, true);
+    else if (b.dataset.rc) setCancel(b.dataset.rc, false);
+  };
+}
+
+function togglePaid(id) {
+  const o = S.day.orders.find(x => x.id === id), want = !o.paid;
+  o.paid = want; renderOrders();
+  api('adminSetPaid', S.pw, id, want).then(r => { Object.assign(o, r); renderOrders(); })
+    .catch(e => { o.paid = !want; renderOrders(); toast('沒有存到：' + errMsg(e)); });
+}
+function setCancel(id, cx) {
+  const o = S.day.orders.find(x => x.id === id);
+  const go = () => api('adminSetCancel', S.pw, id, cx).then(r => { closeModal(); Object.assign(o, r); renderOrders(); }).catch(e => { closeModal(); toast(errMsg(e)); });
+  if (!cx) { go(); return; }
+  modal('<h2>取消 ' + esc(o.name) + ' 的訂單？</h2><p class="hint">' + esc(o.detail) + '　$' + o.amt + (o.paid ? '<br><b style="color:var(--red)">這筆已收款，記得退錢。</b>' : '') + '</p>' +
+    '<div style="display:flex;gap:10px"><button class="btn ghost" style="flex:1" onclick="closeModal()">不要</button><button class="btn" style="flex:1;background:var(--red)" id="btnCx">確定取消</button></div>');
+  $('#btnCx').onclick = go;
+}
+
+/* ── 叫餐統計 ── */
+function renderCall() {
+  $('#act').hidden = true;
+  const live = S.day.orders.filter(o => !o.cancel);
+  if (!live.length) { $('#main').innerHTML = '<div class="card empty">這天還沒有人點餐</div>'; return; }
+  const shops = {}, order = [];
+  (S.day.shops || []).forEach(s => { shops[s.name] = {}; order.push(s.name); });
+  live.forEach(o => o.lines.forEach(l => {
+    if (!shops[l.shop]) { shops[l.shop] = {}; order.push(l.shop); }
+    const it = shops[l.shop][l.item] = shops[l.shop][l.item] || { q: 0, a: 0 };
+    it.q += l.qty; it.a += l.qty * l.price;
+  }));
+  let h = '', txt = '';
+  order.forEach(sn => {
+    const items = shops[sn], keys = Object.keys(items); if (!keys.length) return;
+    const tq = keys.reduce((a, k) => a + items[k].q, 0), ta = keys.reduce((a, k) => a + items[k].a, 0);
+    const notes = live.filter(o => o.note && o.lines.some(l => l.shop === sn));
+    let t = '【' + fmtD(S.date) + ' 訂餐】' + sn + '\n' + keys.map(k => k + ' ×' + items[k].q).join('\n') + '\n共 ' + tq + ' 份，$' + ta;
+    if (notes.length) t += '\n備註：\n' + notes.map(o => '・' + o.name + '（' + o.lines.filter(l => l.shop === sn).map(l => l.item).join('、') + '）' + o.note).join('\n');
+    txt += t + '\n\n';
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">' + esc(sn) + '</h3><button class="btn sm ghost" data-copy="' + esc(t) + '">複製叫餐內容</button></div>' +
+      '<table class="sumt">' + keys.map(k => '<tr><td>' + esc(k) + '</td><td class="q">×' + items[k].q + '</td><td class="a">$' + items[k].a + '</td></tr>').join('') +
+      '<tr class="t"><td>合計</td><td class="q">' + tq + '</td><td class="a">$' + ta + '</td></tr></table>' +
+      (notes.length ? '<div style="margin-top:10px">' + notes.map(o => '<div class="hint">・' + esc(o.name) + '：' + esc(o.note) + '</div>').join('') + '</div>' : '') + '</div>';
+  });
+  const byUnit = S.ov.units.map(u => { const l = live.filter(o => o.unit === u); return { u, n: l.length, q: l.reduce((a, o) => a + o.qty, 0) }; }).filter(x => x.n);
+  h += '<div class="card"><h3>各單位份數</h3><table class="sumt">' + byUnit.map(x => '<tr><td>' + esc(x.u) + '</td><td class="q">' + x.n + ' 人</td><td class="a">' + x.q + ' 份</td></tr>').join('') + '</table></div>';
+  $('#main').innerHTML = h;
+  $('#main').oninput = null;
+  $('#main').onclick = e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy); };
+}
+</script>
+</body>
+</html>
