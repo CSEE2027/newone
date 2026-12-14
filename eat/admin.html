@@ -46,6 +46,15 @@ label.f span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .x{width:34px;height:34px;border-radius:8px;color:var(--mute);font-size:20px;flex:none}
 .x:hover{background:#f3e3e1;color:var(--red)}
 .addi{color:var(--g);font-weight:700;font-size:14px;padding:6px 2px}
+.shopc .tools{display:flex;gap:14px;align-items:center}
+.paste{margin-top:8px;background:var(--cream);border-radius:10px;padding:10px}
+.paste textarea{width:100%;min-height:120px;resize:vertical;font-size:14px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+details.names{margin-top:10px}
+details.names summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14px}
+.namet{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.namet td{padding:5px 4px;border-bottom:1px solid #f0f3f1}
+.namet td:first-child{width:5.5em;font-weight:700}
 .actions{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:6}
 .actions .in-w{max-width:760px;margin:0 auto;display:flex;gap:10px}
 .actions .btn{flex:1}
@@ -94,7 +103,7 @@ label.f span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .sheet h2{margin:0 0 10px;font-size:18px}
 @media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 </style>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 </head>
 <body>
 <div id="app"><div class="login"><img alt="辦公室減廢嘉eat點" style="width:100%;border-radius:14px;margin-bottom:12px;display:block" src="kv.webp"><div class="card"><h3>訂餐管理</h3>
@@ -124,8 +133,8 @@ function ymd(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).pad
 function shiftWork(s, dir) { const [y, m, d] = s.split('-').map(Number); const dt = new Date(y, m - 1, d); do { dt.setDate(dt.getDate() + dir); } while (dt.getDay() === 0 || dt.getDay() === 6); return ymd(dt); }
 function modal(h) { $('#sheet').innerHTML = h; $('#modal').hidden = false; }
 function closeModal() { $('#modal').hidden = true; }
-function copy(t) {
-  const done = () => toast('已複製');
+function copy(t, msg) {
+  const done = () => toast(msg || '已複製');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t));
   else fallbackCopy(t);
 }
@@ -201,7 +210,10 @@ function renderMenu() {
         '<input class="in p" data-s="' + si + '" data-i="' + ii + '" data-f="price" type="number" inputmode="numeric" min="0" placeholder="價格" value="' + esc(it.price) + '">' +
         '<button class="x" data-rs="' + si + '" data-ri="' + ii + '" title="刪除">×</button></div>';
     });
-    h += '<button class="addi" data-ai="' + si + '">＋ 加品項</button></div>';
+    h += '<div class="tools"><button class="addi" data-ai="' + si + '">＋ 加品項</button><button class="addi" data-po="' + si + '">貼上整欄菜單</button></div>';
+    if (S.pasteOpen === si) h += '<div class="paste"><textarea class="in" id="pasteTx" placeholder="一行一個品項，最後的數字當價格，例：\n舒肥雞胸餐盒125\n紅糟豬排飯 90"></textarea>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="hint">從 Excel 或 LINE 複製整欄貼上</span><button class="btn sm" data-pg="' + si + '">拆開填入</button></div></div>';
+    h += '</div>';
   });
   h += '</div><button class="btn sm ghost" id="btnAddShop">＋ 加店家</button></div>';
   if (S.day.orders.some(o => !o.cancel)) h += '<p class="hint">已經有人點餐；改價格不會影響已送出的訂單金額。</p>';
@@ -223,12 +235,36 @@ function renderMenu() {
     if (b.dataset.ai != null) { S.shops[+b.dataset.ai].items.push({ name: '', price: '' }); S.dirty = true; renderMenu(); focusLast(+b.dataset.ai); }
     else if (b.dataset.ri != null) { S.shops[+b.dataset.rs].items.splice(+b.dataset.ri, 1); S.dirty = true; renderMenu(); }
     else if (b.dataset.rs != null) { if (!S.shops[+b.dataset.rs].items.some(i => i.name) || confirm('刪除整家店？')) { S.shops.splice(+b.dataset.rs, 1); S.dirty = true; renderMenu(); } }
+    else if (b.dataset.po != null) { S.pasteOpen = S.pasteOpen === +b.dataset.po ? null : +b.dataset.po; renderMenu(); const t = $('#pasteTx'); if (t) t.focus(); }
+    else if (b.dataset.pg != null) pasteFill(+b.dataset.pg, $('#pasteTx').value);
     else if (b.id === 'btnAddShop') { S.shops.push({ name: '', items: [{ name: '', price: '' }] }); S.dirty = true; renderMenu(); }
     else if (b.id === 'btnShare') copy($('#shareTxt').textContent);
     else if (b.id === 'btnCp') copyFrom($('#cpD').value);
   };
   $('#btnDraft').onclick = () => save('草稿');
   $('#btnPub').onclick = () => save('已公告');
+}
+/** 把貼上的文字拆成品項＋價格：每行最後的數字當價格；電話、沒有價格的行略過 */
+function parseMenu(text) {
+  const items = [], skipped = [];
+  String(text || '').split(/\r?\n/).forEach(raw => {
+    let s = raw.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/[＄$]/g, ' ').trim();
+    if (!s) return;
+    if (/\(?0\d{1,3}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}/.test(s)) { skipped.push(raw.trim()); return; }
+    const m = s.match(/^(.*?)[\s\t:：,，]*(\d{1,5})\s*元?$/);
+    const name = m ? m[1].replace(/^[\d.、)）\s]+(?=\D)/, '').trim() : '';
+    if (!m || !name) { skipped.push(raw.trim()); return; }
+    items.push({ name: name, price: Number(m[2]) });
+  });
+  return { items, skipped };
+}
+function pasteFill(si, text) {
+  const r = parseMenu(text);
+  if (!r.items.length) { toast('沒有讀到品項，格式是「品名＋價格」一行一個'); return; }
+  const s = S.shops[si];
+  s.items = s.items.filter(i => String(i.name).trim()).concat(r.items);
+  S.dirty = true; S.pasteOpen = null; renderMenu();
+  toast('填入 ' + r.items.length + ' 個品項' + (r.skipped.length ? '，略過 ' + r.skipped.length + ' 行（沒有價格或是電話）' : '') + '，確認後記得儲存');
 }
 function focusLast(si) { const r = document.querySelectorAll('.shopc')[si].querySelectorAll('.in.n'); r[r.length - 1].focus(); }
 
@@ -327,16 +363,22 @@ function renderCall() {
     let t = '【' + fmtD(S.date) + ' 訂餐】' + sn + '\n' + keys.map(k => k + ' ×' + items[k].q).join('\n') + '\n共 ' + tq + ' 份，$' + ta;
     if (notes.length) t += '\n備註：\n' + notes.map(o => '・' + o.name + '（' + o.lines.filter(l => l.shop === sn).map(l => l.item).join('、') + '）' + o.note).join('\n');
     txt += t + '\n\n';
-    h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">' + esc(sn) + '</h3><button class="btn sm ghost" data-copy="' + esc(t) + '">複製叫餐內容</button></div>' +
+    // 給店家的名單：一份一列（同一樣點兩份就兩列），姓名、品項價格、備註
+    const rows = [];
+    live.slice().sort((a, b) => (S.ov.units.indexOf(a.unit) - S.ov.units.indexOf(b.unit)) || (a.time < b.time ? -1 : 1))
+      .forEach(o => o.lines.filter(l => l.shop === sn).forEach(l => { for (let i = 0; i < l.qty; i++) rows.push([o.name, l.item + l.price, o.note]); }));
+    const list = S.date.replace(/-/g, '/') + ' ' + sn + '\n' + rows.map(r => r[0] + '\t' + r[1] + (r[2] ? '\t' + r[2] : '')).join('\n');
+    h += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">' + esc(sn) + '</h3><div class="btns"><button class="btn sm ghost" data-copy="' + esc(t) + '">複製叫餐內容</button><button class="btn sm" data-copy="' + esc(list) + '">複製名單</button></div></div>' +
       '<table class="sumt">' + keys.map(k => '<tr><td>' + esc(k) + '</td><td class="q">×' + items[k].q + '</td><td class="a">$' + items[k].a + '</td></tr>').join('') +
       '<tr class="t"><td>合計</td><td class="q">' + tq + '</td><td class="a">$' + ta + '</td></tr></table>' +
-      (notes.length ? '<div style="margin-top:10px">' + notes.map(o => '<div class="hint">・' + esc(o.name) + '：' + esc(o.note) + '</div>').join('') + '</div>' : '') + '</div>';
+      (notes.length ? '<div style="margin-top:10px">' + notes.map(o => '<div class="hint">・' + esc(o.name) + '：' + esc(o.note) + '</div>').join('') + '</div>' : '') +
+      '<details class="names"><summary>看名單（' + rows.length + ' 份）</summary><table class="namet">' + rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hint">' + esc(r[2]) + '</td></tr>').join('') + '</table></details></div>';
   });
   const byUnit = S.ov.units.map(u => { const l = live.filter(o => o.unit === u); return { u, n: l.length, q: l.reduce((a, o) => a + o.qty, 0) }; }).filter(x => x.n);
   h += '<div class="card"><h3>各單位份數</h3><table class="sumt">' + byUnit.map(x => '<tr><td>' + esc(x.u) + '</td><td class="q">' + x.n + ' 人</td><td class="a">' + x.q + ' 份</td></tr>').join('') + '</table></div>';
   $('#main').innerHTML = h;
   $('#main').oninput = null;
-  $('#main').onclick = e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy); };
+  $('#main').onclick = e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, /\t/.test(b.dataset.copy) ? '已複製，貼到 Excel 會自動分欄' : ''); };
 }
 </script>
 </body>
