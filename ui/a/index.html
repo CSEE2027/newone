@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-skin="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>示意｜嘉eat永續新生活｜我要上傳</title>
+<script src="../s/mock.js?v=1"></script>
+<style>
+:root{
+  color-scheme:light only;
+  --cream:#f7f4ea; --card:#fff; --ink:#3d3226; --ink2:#5e564a; --ink3:#6a6154;
+  --blue:#226699; --deep:#226699; --tint:#EAF2F8; --amber:#FFC81E;
+  --chip:#dce9f3;
+  --brown:#8b6f47; --red:#c0503f; --line:#e5ded0;
+  --red-d:#b04634;
+  --brown-d:#836840;
+  --green:#226699; --soft:#EAF2F8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px 14px 40px;background:var(--cream);color:var(--ink);
+     font-family:-apple-system,"Noto Sans TC",sans-serif;line-height:1.6}
+.wrap{max-width:520px;margin:0 auto}
+.head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.head img{width:44px;height:44px;border-radius:50%;background:#e8e2d5;object-fit:cover;flex-shrink:0}
+.head .idbox{min-width:0}
+.head .who{font-weight:700;font-size:16px}
+.head .pts{display:inline-flex;align-items:center;gap:5px;margin-top:5px;
+  background:var(--chip);border-radius:99px;padding:6px 14px;
+  font-size:14.5px;color:var(--deep);font-weight:700;white-space:nowrap;
+  text-decoration:none;cursor:pointer}
+.head .help{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;
+  border:1px solid #cfc6b4;border-radius:10px;padding:7px 12px;
+  color:var(--ink2);font-size:13.5px;font-weight:600;
+  white-space:nowrap;text-decoration:none;background:transparent;cursor:pointer;
+  font-family:inherit}
+.head .pts,.head .help{position:relative}
+.head .pts::after,.head .help::after{content:"";position:absolute;
+  left:0;right:0;top:-5px;bottom:-5px}
+#prog:not(.show) + .head{margin-top:15px}
+#status{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:14px;white-space:pre-wrap}
+#boot{padding:34px 18px 30px;text-align:center}
+.ring{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;
+      border:3px solid #e5ded0;border-top-color:var(--blue);
+      animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-tx{font-size:14px;font-weight:700;color:var(--ink)}
+.boot-sub{font-size:13px;color:var(--ink2);margin-top:4px;min-height:18px}
+.boot-bar{width:170px;height:3px;margin:15px auto 0;background:#e5ded0;
+          border-radius:99px;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:8%;background:var(--blue);
+            border-radius:99px;transition:width .5s ease}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px;margin-bottom:13px}
+.sk-row{height:13px;border-radius:99px;margin:9px 0;
+        background:linear-gradient(90deg,#efeade 25%,#f7f4ea 37%,#efeade 63%);
+        background-size:400% 100%;animation:sheen 1.5s ease-in-out infinite}
+.sk-row.w40{width:40%} .sk-row.w70{width:70%} .sk-row.tall{height:46px;border-radius:11px}
+@keyframes sheen{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){
+  .ring{animation-duration:2s}
+  .sk-row{animation:none}
+}
+.loading{background:#fdf6e0;color:#8a6d00}
+.ok{background:var(--tint);color:var(--deep)}
+.fail{background:#fbeae7;color:#a8392a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+      padding:16px;margin-bottom:13px}
+.lbl{font-size:15px;font-weight:700;margin-bottom:4px;display:block}
+.guide{font-size:14px;color:var(--ink2);background:var(--tint);border-radius:9px;
+       padding:9px 11px;margin:8px 0 11px;line-height:1.65}
+.guide b{color:var(--ink)}
+.hint{font-size:13px;color:var(--ink3);line-height:1.55;margin-top:7px}
+.tasks{display:grid;gap:8px}
+.task{display:flex;align-items:center;gap:11px;padding:10px 12px;min-height:44px;
+      border:1.5px solid var(--line);border-radius:11px;background:#fff;cursor:pointer}
+.task.on{border-color:var(--blue);background:var(--tint);padding:12px}
+.task.done{opacity:.45}
+.task .em{width:22px;height:22px;flex-shrink:0}
+.task .bd{flex:1;min-width:0}
+.task .hd{display:flex;align-items:baseline;gap:8px}
+.task .tt{font-weight:700;font-size:15.5px;flex:1;min-width:0}
+.task .kw{font-size:13px;color:var(--ink2)}
+.task .td{font-size:13px;color:var(--ink2);display:none}
+.task .lim{font-size:12.5px;color:var(--deep);font-weight:600;display:none}
+.task .lim2{font-size:12.5px;color:var(--deep);font-weight:600;white-space:nowrap}
+.task.done .lim2,.task.done .lim{color:var(--ink2)}
+.task.on .td,.task.on .lim{display:block}
+.task.on .kw,.task.on .lim2{display:none}
+.tasks.picked .task:not(.on){display:none}
+.swap{display:none;width:100%;min-height:44px;margin-top:8px;border:1px solid #cfc6b4;border-radius:10px;
+  background:transparent;color:var(--ink2);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.tasks.picked + .swap{display:block}
+#form.pre .later,#form.pre #send{display:none}
+.subs{display:flex;gap:7px;flex-wrap:wrap}
+.sub{flex:1;min-width:98px;text-align:center;padding:11px 6px;border:1.5px solid var(--line);
+     border-radius:10px;font-size:14.5px;cursor:pointer;background:#fff}
+.sub.on{border-color:var(--blue);background:var(--tint);color:var(--deep);font-weight:700}
+.subs.big{gap:8px;flex-wrap:nowrap}
+.subs.big .sub{min-width:0;padding:13px 10px;border-radius:11px}
+.subs.big .sub .ic{display:block;margin:0 auto 5px;width:26px;height:26px}
+.subs.big .sub .nm{font-size:15px;font-weight:700;line-height:1.3}
+.subs.big .sub.on .nm{color:var(--deep)}
+.subs.big .sub .de{font-size:13px;color:var(--ink2);margin-top:2px;font-weight:400;line-height:1.4}
+.items{display:grid;gap:9px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:11px 13px;border:1px solid var(--line);border-radius:11px}
+.item .nm{font-size:15px;font-weight:600}
+.stepper{display:flex;align-items:center;gap:11px}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);
+                background:#fff;font-size:19px;color:var(--ink);cursor:pointer;line-height:1}
+.stepper button:active{background:#eee}
+.stepper button:disabled{opacity:.35}
+.stepper .n{min-width:24px;text-align:center;font-size:16px;font-weight:700}
+.total{margin-top:11px;padding:10px;background:var(--tint);border-radius:9px;
+       text-align:center;font-size:15px;font-weight:700;color:var(--deep)}
+.total .warn{display:block;font-size:13px;color:var(--red);font-weight:600;margin-top:2px}
+.total .calm{display:block;font-size:13px;color:var(--ink2);font-weight:500;margin-top:2px}
+input[type=text]{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:10px;
+                 background:#fff;color:var(--ink);font-size:15px;outline:none}
+textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+         background:#fff;color:var(--ink);font-size:14px;outline:none;resize:vertical;
+         min-height:62px;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--blue)}
+.stamp-pre{display:flex;align-items:center;gap:13px;background:#fff;
+  border:1.5px solid var(--green);border-radius:14px;padding:15px 16px;
+  margin:14px 0 4px;text-align:left}
+.done-box .tick{color:#fff;background:#FA5D45;width:68px;height:68px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.done-sum{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px;text-align:left;margin-top:4px}
+.done-sum .r{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #efeade}
+.done-sum .r:first-child{padding-top:0}
+.done-sum .r:last-child{border-bottom:0;padding-bottom:0}
+.done-sum .k{width:68px;flex-shrink:0;font-size:13px;color:var(--ink2)}
+.done-sum .v{font-size:14px;font-weight:600}
+.done-sum .v.mono{font-family:ui-monospace,monospace;color:var(--ink2);font-weight:400}
+.done-note{width:100%;margin-top:13px;background:#fdf6e0;border:1px solid #eedfb0;
+  border-radius:10px;padding:11px 13px;font-size:13px;color:#8a6d00;
+  line-height:1.75;text-align:left}
+.stamp-pre{border-color:var(--blue)}
+.stamp-pre.brown{border-color:var(--brown)}
+.stamp-pre .ring{width:64px;height:64px;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;
+  border:0;animation:none}   
+.stamp-pre .body{font-size:14px;line-height:1.7}
+.stamp-pre .body b{font-size:15.5px;color:var(--deep)}
+.stamp-pre.brown .body b{color:var(--brown)}
+.stamp-pre .why{color:var(--ink3);font-size:13px}
+.stamp-pre.none{border-color:var(--line);border-width:1px}
+.stamp-pre.none .body b{color:var(--ink2)}
+@keyframes preview-pulse{0%,100%{opacity:.44}50%{opacity:.64}}
+.preview-stamp{animation:preview-pulse 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.preview-stamp{animation:none;opacity:.52}}
+.nostamp{display:flex;align-items:flex-start;gap:13px;padding:15px 16px}
+.ns-ring{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fdfcf8}
+.ns-body{font-size:14px;line-height:1.7}
+.ns-why{color:var(--ink2);font-size:13px}
+.ns-tip{margin-top:9px;background:var(--tint);border-radius:9px;padding:9px 11px;
+  font-size:13px;color:var(--ink);line-height:1.7}
+.opt{font-weight:500;color:var(--ink2)}
+.flbl{font-size:14px;color:var(--ink2);display:block;margin-bottom:5px}
+.note-opt{font-size:14px;color:var(--ink2);background:#f3efe2;border-left:3px solid #cfc6b4;
+  border-radius:0 9px 9px 0;padding:9px 11px;margin-bottom:11px;line-height:1.65}
+.note-opt b{color:var(--ink)}
+.store-sug{display:grid;gap:7px;margin-top:9px}
+.store-sug button{display:block;width:100%;text-align:left;padding:12px;min-height:44px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  font-size:14.5px;font-family:inherit;cursor:pointer;line-height:1.5}
+.store-sug button b{color:var(--deep)}
+.req{color:var(--red)}
+.storename{font-size:14px;margin-top:7px;font-weight:600}
+.storeok{color:var(--deep)} .storeng{color:var(--red)}
+.stype{background:#efeade;color:var(--ink2);padding:1px 8px;border-radius:99px;font-weight:500}
+.shot{display:block;width:100%;padding:26px 12px;border:2px dashed var(--line);
+      border-radius:12px;background:#fdfcf8;text-align:center;cursor:pointer}
+.shot .ic{font-size:26px}
+.shot .tx{font-size:14.5px;color:var(--ink2);margin-top:5px}
+.shot.has{border-style:solid;border-color:var(--blue);padding:0;overflow:hidden}
+.shot img{width:100%;display:block;max-height:230px;object-fit:cover}
+input[type=file]{display:none}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--blue);
+     color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn:disabled{background:#c3bfb6}
+.btn.busy:disabled{background:var(--blue);color:#fff}
+.btn-spin{display:inline-block;width:16px;height:16px;margin-right:9px;
+  border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;
+  vertical-align:-3px;animation:spin .85s linear infinite}
+@media (prefers-reduced-motion:reduce){.btn-spin{animation:none}}
+.sendbar{height:5px;border-radius:3px;background:#dcd6c8;overflow:hidden;margin-top:10px}
+.sendbar i{display:block;height:100%;width:38%;border-radius:3px;background:var(--blue);
+  animation:sendslide 1.15s ease-in-out infinite}
+@keyframes sendslide{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}
+@media (prefers-reduced-motion:reduce){
+  .sendbar i{animation:none;width:100%;opacity:.55}}
+.sendwarn{font-size:13.5px;color:var(--red-d);font-weight:700;
+  text-align:center;line-height:1.6;margin-top:10px}
+.btn.sub2{background:transparent;color:var(--ink2);border:1px solid #cfc6b4;
+          font-size:15px;padding:14px;margin-top:9px}
+.done-box{display:none;text-align:center;padding:28px 16px}
+.done-box.show{display:block}
+.done-box .tick{font-size:46px}
+.done-box h2{font-size:19px;margin:10px 0 5px;color:var(--red)}
+.done-box p{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.sn{font-family:ui-monospace,monospace;font-size:13px;color:var(--ink3)}
+.einv{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1.5px solid var(--line);
+      border-radius:11px;cursor:pointer;font-size:14px;line-height:1.55}
+.einv input{width:19px;height:19px;accent-color:var(--green);flex-shrink:0;margin-top:1px}
+.einv b{color:var(--green)}
+.einv.on{border-color:var(--green);background:var(--soft)}
+.einv-card{padding:12px 16px 4px}
+.einv-card .dt{margin-top:0}
+.einv-s{font-size:13px;color:var(--ink2)}
+.einv-no{font-size:14px;line-height:1.65;color:var(--ink2);padding-top:4px}
+.einv-no b{color:var(--ink)}
+.bonus-tip{font-size:13.5px;color:var(--green);font-weight:700;margin-top:8px}
+.dt{margin-top:9px}
+.dt summary{font-size:13.5px;color:var(--deep);font-weight:600;cursor:pointer;
+  padding:12px 0;min-height:44px;list-style:none}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary::before{content:"▸ ";font-size:12px}
+.dt[open] summary::before{content:"▾ "}
+.dt[open] summary{margin-bottom:3px}
+#prog{position:sticky;top:0;z-index:20;margin:0 -14px 13px;padding:10px 14px 11px;
+  background:rgba(247,244,234,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);display:none}
+#prog.show{display:block}
+#prog .pl{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+#prog .pn{font-size:14px;font-weight:700;white-space:nowrap}
+#prog .pm{font-size:13.5px;color:var(--ink2);min-width:0}
+#prog .pm b{color:var(--ink)}
+#prog .pb{display:flex;gap:4px}
+#prog .pb i{flex:1;height:6px;border-radius:99px;background:#e0d9c9}
+#prog .pb i.on{background:var(--blue)}
+@media (prefers-reduced-motion:no-preference){#prog .pb i{transition:background .2s}}
+.sheet{display:none;position:fixed;inset:0;background:rgba(61,50,38,.4);z-index:40;
+  align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet-in{width:100%;max-width:520px;max-height:84vh;overflow:auto;background:var(--cream);
+  border-radius:16px 16px 0 0;padding:0 16px 26px}
+.sheet-h{position:sticky;top:0;z-index:2;background:var(--cream);
+  margin:0 -16px 12px;padding:16px 16px 14px;border-bottom:1px solid var(--line);
+  border-radius:16px 16px 0 0;
+  display:flex;align-items:center;font-size:17px;font-weight:700}
+.sheet-x{margin-left:auto;width:44px;height:44px;border:none;background:transparent;
+  font-size:19px;color:var(--ink2);cursor:pointer;line-height:1}
+.h-card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;margin:0 0 13px}
+.h-h{font-size:16px;font-weight:700;margin:0 0 9px}
+.h-h.r{color:var(--red)}
+.h-h.b{color:var(--deep)}
+.h-p{font-size:14.5px;line-height:1.8;margin:0 0 7px}
+.h-p:last-child{margin-bottom:0}
+.h-p.r{color:var(--red)}
+.h-ul{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.8}
+.h-ul li{margin-bottom:5px}
+.h-ul li:last-child{margin-bottom:0}
+.h-row{display:flex;gap:9px}
+.h-half{flex:1;border-radius:12px;padding:13px}
+.h-half .ht{font-size:15px;font-weight:700;margin-bottom:5px}
+.h-half .hz{font-size:13.5px;line-height:1.7}
+.h-step{display:flex;align-items:flex-start;gap:10px;margin:0 0 11px}
+.h-step > b{flex-shrink:0;width:26px;height:26px;line-height:26px;text-align:center;
+  background:var(--amber);color:var(--ink);border-radius:50%;font-size:14px;font-weight:700}
+.h-step .hd b{color:var(--ink)}
+.h-step .hs{display:block;font-size:15px;font-weight:700}
+.h-step .hd{display:block;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.h-step:last-child{margin-bottom:0}
+.h-q{font-size:14.5px;font-weight:700;margin:0 0 3px}
+.h-a{font-size:13.5px;color:var(--ink2);line-height:1.75;margin:0 0 13px}
+.h-a:last-child{margin-bottom:0}
+.h-a b{color:var(--ink)}
+.h-ask{background:var(--tint);border:1px solid #9cc0db;border-radius:14px;padding:16px}
+.h-at{font-size:16px;font-weight:700;color:var(--red-d);margin-bottom:5px}
+.h-ap{font-size:14.5px;color:#1b5075;line-height:1.8;margin:0 0 12px}
+.h-ab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--blue);color:#fff;border:none;border-radius:12px;padding:14px;
+  font-size:16px;font-weight:700;font-family:inherit;min-height:44px;cursor:pointer}
+.h-note{margin:11px 0 0;font-size:14px;line-height:1.7;color:var(--red-d);font-weight:700}
+.kv{display:block;width:calc(100% + 28px);margin:-14px -14px 0}
+.org{margin:30px auto 0;text-align:center;font-size:12px;color:var(--ink3);
+     line-height:2;letter-spacing:.02em}
+.step-no{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;
+         background:var(--amber);color:var(--ink);border-radius:50%;font-size:14px;
+         font-weight:700;margin-right:6px}
+#totop{position:fixed;right:16px;bottom:20px;width:56px;height:56px;border-radius:50%;
+  background:var(--blue);border:none;padding:0;display:none;align-items:center;
+  justify-content:center;box-shadow:0 3px 10px rgba(61,50,38,.3);cursor:pointer;
+  touch-action:none;z-index:30}
+#totop.on{display:flex}
+#totop:active{opacity:.85}
+.sendfail{background:#fdf3f1;border:1px solid #e8c4bb;border-left:4px solid var(--red);
+  border-radius:11px;padding:13px 15px;margin-bottom:12px;font-size:15px;
+  line-height:1.75;color:var(--ink)}
+.sendfail .rl{display:block;width:100%;margin-top:11px;background:var(--red);color:#fff;
+  border:none;border-radius:10px;padding:12px;font-size:15.5px;font-weight:700;
+  font-family:inherit;min-height:44px;cursor:pointer}
+#gate{display:none}
+.g-prog{display:flex;align-items:center;gap:8px;font-size:13.5px;
+  color:var(--ink2);font-weight:700;margin-bottom:13px}
+.g-prog i{flex:1;height:6px;border-radius:3px;background:#ddd5c4}
+.g-prog i.on{background:var(--blue)}
+.g-h{font-size:21px;font-weight:900;line-height:1.4;margin:2px 0 9px}
+.g-lead{font-size:14.5px;color:var(--ink2);line-height:1.75;margin:0 0 13px}
+.g-lead b{color:var(--ink)}
+.g-sec{font-size:16px;font-weight:700;margin:0 0 11px}
+.g-must{font-weight:500;color:var(--red-d)}
+.g-it{font-size:14px;line-height:1.75;margin-bottom:11px}
+.g-it:last-child{margin-bottom:0}
+.g-it b{display:block;color:var(--blue)}
+.g-it span,.g-it ul{color:var(--ink2)}
+.g-it ul{margin:3px 0 0;padding-left:19px}
+.g-opt{display:flex;align-items:flex-start;gap:11px;width:100%;
+  border:1.5px solid #cfc6b4;border-radius:11px;padding:13px;min-height:48px;
+  background:#fff;cursor:pointer;margin-bottom:9px;
+  font-size:14.5px;line-height:1.65;color:var(--ink)}
+.g-opt:last-child{margin-bottom:0}
+.g-opt.on{border-color:var(--blue);border-width:2px;background:var(--tint);padding:12px}
+.g-opt input{width:20px;height:20px;margin:1px 0 0;flex-shrink:0;accent-color:var(--blue)}
+.g-opt .tx{flex:1;min-width:0}
+.g-opt .g-hint{font-size:13.5px;color:var(--ink2);font-weight:400}
+.g-city-l{font-size:14px;font-weight:700;color:var(--ink2);margin:12px 0 -1px}
+.g-city{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}
+.g-city button{min-height:46px;border:1.5px solid #cfc6b4;background:#fff;
+  border-radius:10px;font-size:14.5px;font-family:inherit;color:var(--ink);cursor:pointer}
+.g-city button.on{border-color:var(--blue);border-width:2px;background:var(--tint);
+  font-weight:700;color:var(--deep)}
+.g-why{font-size:14px;color:var(--ink2);background:var(--tint);border-radius:11px;
+  padding:12px 13px;line-height:1.75;margin-bottom:13px}
+.g-why b{display:block;color:var(--red-d);margin-bottom:3px}
+.g-back{background:#FFFAE0;border:1px solid #e8dca8;border-radius:12px;
+  padding:13px 14px;font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:13px}
+.g-back b{display:block;color:var(--ink);margin-bottom:3px}
+.g-prev{display:block;width:100%;text-align:center;padding:13px;margin-top:9px;
+  border:none;background:transparent;color:var(--ink2);font-size:14.5px;
+  font-family:inherit;cursor:pointer;min-height:44px}
+.g-fold{margin-bottom:13px}
+.g-fold summary{list-style:none;display:flex;align-items:center;gap:9px;
+  min-height:44px;cursor:pointer;font-size:15.5px;font-weight:700}
+.g-fold summary::-webkit-details-marker{display:none}
+.g-fold summary .more{margin-left:auto;font-size:14px;color:var(--deep);font-weight:700}
+.g-fold .inner{padding-top:11px;border-top:1px solid var(--line);margin-top:11px}
+.g-foot{font-size:13.5px;color:var(--ink3);text-align:center;line-height:1.6;margin-top:9px}
+.g-err{background:#fbeae7;color:#a8392a;border-radius:10px;padding:11px 12px;
+  font-size:14px;line-height:1.65;margin-bottom:12px;display:none}
+#nt-bar{display:none;width:100%;align-items:center;gap:8px;margin:12px 0;padding:10px 14px;min-height:44px;
+  border:1px solid #ecc983;border-radius:12px;background:#FAEEDA;color:#633806;
+  font:inherit;font-size:14.5px;line-height:1.5;text-align:left;cursor:pointer}
+#nt-bar.on{display:flex}
+#nt-bar b{flex:1;font-weight:600}
+#nt-bar.hot{background:#c0503f;border-color:#c0503f;color:#fff}
+#nt-bar span{flex:none;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+#nt{display:none;position:fixed;inset:0;z-index:90;background:rgba(61,50,38,.5);align-items:center;justify-content:center;padding:20px}
+#nt.on{display:flex}
+.nt-in{width:100%;max-width:360px;max-height:84vh;overflow:auto;background:#fff;border-radius:18px;padding:6px 6px 18px 20px;color:var(--ink);outline:none}
+.nt-h{display:flex;align-items:center;font-size:19px;font-weight:700}
+.nt-h h2{flex:1;margin:0;font-size:19px;font-weight:700}
+.nt-h button{flex:none;width:48px;height:48px;border:none;background:transparent;color:var(--ink2);font-size:22px;cursor:pointer}
+.nt-b{margin:0 14px 0 0;font-size:16px;line-height:1.7}
+.nt-b + .nt-b{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.nt-b h3{margin:0 0 6px;font-size:16px;font-weight:700}
+.nt-w{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#FAEEDA;color:#633806;font-weight:700}
+.nt-t{margin:0 0 8px;white-space:pre-line}
+.nt-b ul{margin:0;padding-left:20px}
+.nt-f{margin:14px 14px 0 0;font-size:14px;color:var(--ink2)}
+#mt{display:none;position:fixed;inset:0;z-index:80;overflow:auto;background:var(--cream);color:var(--ink)}
+#mt.on{display:block}
+.mt-in{max-width:420px;margin:0 auto;padding:0 20px 32px;text-align:center}
+.mt-in img{display:block;width:100%;margin:16px 0 26px;border-radius:14px}
+.mt-in h1{margin:0 0 10px;font-size:25px;font-weight:700}
+.mt-w{display:inline-block;margin:0 0 20px;padding:10px 18px;border-radius:12px;background:#FAEEDA;color:#633806;font-size:17px;font-weight:700;line-height:1.5}
+.mt-l{margin:0 0 24px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;font-size:16px;line-height:1.75}
+.mt-l p{margin:0;white-space:pre-line}
+.mt-l p + p{margin-top:8px}
+.mt-in button{display:block;width:100%;min-height:50px;margin:0 0 10px;border-radius:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mt-go{border:none;background:var(--blue);color:#fff}
+.mt-x{border:1px solid var(--line);background:#fff;color:var(--ink)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../s/base.css?v=1">
+<link rel="stylesheet" href="../s/a.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+  <img class="kv" src="../s/kv.jpg" alt="嘉eat永續新生活" onerror="this.remove()">
+
+  <button type="button" id="nt-bar" onclick="noticeOpen()"></button>
+
+  <div id="prog" aria-live="polite" onclick="goMissing()">
+    <div class="pl"><span class="pn" id="prog-n"></span><span class="pm" id="prog-m"></span></div>
+    <div class="pb" id="prog-b"></div>
+  </div>
+
+  <div class="head" id="head" style="display:none">
+    <img id="ava" alt="">
+    <div class="idbox">
+      <div class="who" id="who"></div>
+      <a class="pts" id="pts" href="records.html"></a>
+    </div>
+    <button class="help" type="button" onclick="openHelp()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5e564a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.9.7-.9 1.2v.5"></path><path d="M12 16.6h.01"></path></svg>
+      操作說明
+    </button>
+  </div>
+
+  <div class="main">
+  <div id="status" class="loading" style="display:none"></div>
+
+    <div class="sheet" id="help" onclick="if(event.target===this)closeHelp()">
+    <div class="sheet-in">
+      <div class="sheet-h">操作說明<button type="button" class="sheet-x" onclick="closeHelp()" aria-label="關閉">✕</button></div>
+      <div id="help-body"></div>
+    </div>
+  </div>
+
+  <div id="boot">
+    <div class="ring"></div>
+    <div class="boot-tx" id="boot-tx">正在連線…</div>
+    <div class="boot-sub" id="boot-sub">第一次開啟需要幾秒鐘</div>
+    <div class="boot-bar"><i id="boot-bar-i"></i></div>
+  </div>
+
+  <div id="skeleton">
+    <div class="sk"><div class="sk-row w40"></div>
+      <div class="sk-row tall"></div><div class="sk-row tall"></div>
+      <div class="sk-row tall"></div><div class="sk-row tall"></div></div>
+    <div class="sk"><div class="sk-row w40"></div><div class="sk-row w70"></div>
+      <div class="sk-row tall"></div></div>
+  </div>
+
+    <div id="gate"></div>
+
+  <div id="form" class="pre" style="display:none">
+
+    <div class="card">
+      <span class="lbl"><span class="step-no">1</span>選擇任務</span>
+      <div class="guide" id="g-task">
+        點選你這次要回報的行為。每個任務的規則與可得點數不同。
+      </div>
+      <div class="tasks" id="tasks"></div>
+      <button type="button" class="swap" onclick="openTasks(true)">換一條任務</button>
+    </div>
+
+    <div class="card" id="card-sub" style="display:none">
+      <span class="lbl" id="lbl-sub"><span class="step-no">2</span>減量作為類型</span>
+      <div class="guide" id="g-sub"></div>
+      <div class="subs" id="subs"></div>
+    </div>
+
+    <div class="card" id="card-lodging" style="display:none">
+      <span class="lbl" id="lbl-lodging"><span class="step-no">3</span>入住旅宿</span>
+      <div class="guide">
+        請填寫<b>你實際入住的旅宿名稱</b>，不限是否為合作旅宿。名稱需與下一步的住宿證明相符。
+      </div>
+      <label for="lodging" class="flbl">旅宿名稱<span class="req">（必填）</span></label>
+      <input id="lodging" type="text" maxlength="60" placeholder="例如：ＯＯＯＯ飯店" oninput="check()">
+      <div class="hint">本欄為期末統計各旅宿被回報次數之依據，請盡量填寫完整名稱。</div>
+    </div>
+
+    <div class="card" id="card-items" style="display:none">
+      <span class="lbl"><span class="step-no">2</span>這次自備了幾件？</span>
+      <div class="guide">
+        每一件算 1 點，<b style="color:#c0503f">每一件都要清楚入鏡</b>。照片看得出幾件就給幾點，不會退件，也不補差額。<br>
+        一張拍不下，第二張照片可以拿來補拍。
+      </div>
+      <div class="items" id="items"></div>
+      <div class="total" id="item-total">目前 0 件・可得 0 點</div>
+    </div>
+
+    <div class="card" id="card-store" style="display:none">
+      <span class="lbl"><span class="step-no">3</span>店家<span class="opt">（選填）</span></span>
+      <div class="guide">
+        掃店家櫃台的 QR Code 會自動帶入。也可以看<b>認證標章貼紙</b>上的編號，或直接打店名搜尋。
+      </div>
+      <div class="note-opt">
+        不填也可以送出，<b>點數照給</b>；但這次<b>不會獲得戳印</b>。
+      </div>
+      <label for="store" class="flbl">店家編號或店名</label>
+      <input id="store" type="text" placeholder="例如：001、東公有零售市場" oninput="chkStore()">
+      <div class="storename" id="storename"></div>
+      <div class="store-sug" id="store-sug"></div>
+    </div>
+
+    <div class="card later">
+      <span class="lbl" id="lbl-p1"></span>
+      <div class="guide" id="g-p1"></div>
+      <label class="shot" id="box1">
+        <input type="file" accept="image/*" onchange="pick(this,1)">
+        <div id="in1"><div class="ic">📷</div><div class="tx">拍照或選擇照片</div></div>
+      </label>
+    </div>
+
+    <div class="card later">
+      <span class="lbl" id="lbl-p2"></span>
+      <div class="guide" id="g-p2"></div>
+      <label class="shot" id="box2">
+        <input type="file" accept="image/*" onchange="pick(this,2)">
+        <div id="in2"><div class="ic">🧾</div><div class="tx">拍照或選擇照片</div></div>
+      </label>
+    </div>
+
+    <div class="card einv-card" id="card-einv" style="display:none">
+      <label class="einv" id="einv-label">
+        <input type="checkbox" id="einv-check" onchange="check()">
+        <span>第二張照片是<b>電子發票畫面</b><br><span class="einv-s" id="einv-s"></span></span>
+      </label>
+      <div class="einv-no" id="einv-no"></div>
+      <details class="dt"><summary>加成怎麼算</summary><div class="hint" id="einv-hint" style="margin-top:0"></div></details>
+    </div>
+
+    <div class="card later">
+      <span class="lbl">補充說明（選填）</span>
+      <textarea id="note" maxlength="200" aria-label="補充說明" placeholder="照片看不清楚，或有特殊情況，可以寫在這裡"></textarea>
+    </div>
+
+        <div class="stamp-pre" id="pre-stamp" style="display:none">
+      <div class="ring" id="pre-ring"></div>
+      <div class="body" id="pre-txt"></div>
+    </div>
+
+        <div class="card nostamp" id="card-nostamp" style="display:none">
+      <div class="ns-ring">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8f8574" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 15.5 7-7"></path></svg>
+      </div>
+      <div class="ns-body">
+        <b>本任務不發戳印</b><br>
+        <span class="ns-why">戳印對應各場域子活動，本任務為中央機制串接，不屬於子活動。</span>
+        <div class="ns-tip">但通過後可解鎖<b>電子發票加成</b>：日後在「自備探險嘉」附上電子發票畫面，環保杯點數以 1.5 倍計。</div>
+      </div>
+    </div>
+
+        <div class="sendfail" id="sendfail" style="display:none"></div>
+    <button class="btn" id="send" onclick="send()" disabled>送出</button>
+    <div class="sendbar" id="sendbar" style="display:none"><i></i></div>
+    <div class="sendwarn" id="sendwarn" style="display:none">上傳中，請不要關閉或重新整理這一頁</div>
+    <button class="btn sub2" onclick="go('records.html')">查看我的紀錄與兌換</button>
+  </div>
+
+  <div class="done-box" id="done">
+    <div class="tick" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+    </div>
+    <h2 id="done-t"></h2>
+    <p id="done-m"></p>
+
+        <div class="done-sum" id="done-sum"></div>
+
+    <div class="stamp-pre" id="done-stamp" style="display:none">
+      <div class="ring" id="done-ring"></div>
+      <div class="body" id="done-stamp-txt"></div>
+    </div>
+
+        <div class="done-note">
+      審核通常於 1 至 3 個工作天內完成。結果<b>不另行通知</b>，請於「我的紀錄」查看；
+      若未通過，該次<b>不計入額度</b>，可重新上傳。
+    </div>
+
+    <button class="btn" onclick="location.reload()">再上傳一筆</button>
+    <button class="btn sub2" onclick="go('records.html')">查看我的紀錄</button>
+    <button class="btn sub2" id="close-btn" onclick="closeWin()">關閉</button>
+  </div>
+
+  <div class="org">
+    <div>指導單位：環境部資源循環署　補助</div>
+    <div>主辦單位：嘉義市政府環境保護局　廣告</div>
+    <div>執行單位：志欣環保工程有限公司</div>
+  </div>
+  </div>
+
+</div>
+
+<div id="nt" role="dialog" aria-modal="true" aria-labelledby="nt-t" onclick="if(event.target===this)noticeClose()">
+  <div class="nt-in" tabindex="-1">
+    <div class="nt-h"><h2 id="nt-t"></h2><button type="button" id="nt-x" onclick="noticeClose()" aria-label="關閉公告">✕</button></div>
+    <div id="nt-b"></div>
+    <p class="nt-f">關閉後今天不會再跳出來，點最上面那一行可以再看。</p>
+  </div>
+</div>
+<div id="mt" role="alert"></div>
+
+
+<script>
+const HELP_ENTRY = [ [ "A", "掃店家櫃台的 QR Code", "直接開上傳頁，<b>店家編號會自動帶入</b>，不必自己打。活動現場的立牌也一樣。" ], [ "B", "或從下方選單按「我要上傳」", "開的是同一頁，只是店家編號要自己填或搜尋。" ] ];
+
+const HELP_STEPS = [ [ "選一條任務", "看你這次做了哪一件。<br>選好之後，下面要填的欄位會跟著換。選錯了按「換一條任務」。" ], [ "填數量或類型", "<b>自備幾件就按幾下 </b>＋，帶了環保杯又帶購物袋，兩種分開按。" ], [ "拍照", "<b>每一件都要入鏡</b>，這是最常被退件的原因。<br>" + "一張拍不下就用第二張補拍。有發票或收據的話，第二張拍那個。" ], [ "填店家，或不填", "打店名也可以搜尋。<br>不填也能送出，只是這次<b>不會有戳印</b>。" ], [ "送出", "頂端會顯示還差哪幾項，點一下就跳過去。全部完成，送出鈕才按得下去。" ] ];
+
+const HELP_AFTER = [ "<b>系統不會傳訊息通知你</b>，請自己回「我的紀錄」看結果。", "通過了，點數會自動入帳。", "沒通過的話，「我的紀錄」上方會出現提示並寫明原因。" + "<b>重拍一次上傳就好</b>，退件那次不會佔用你的次數。" ];
+
+const HELP_REDEEM = [ [ "在「我的紀錄」挑一項按兌換", "點數夠才按得下去。每一項都會標明是宣導品還是電子券。" ], [ "宣導品：到現場領", "按「出示 QR Code 領取」，給工作人員掃描。領取的時間地點也寫在那裡。", "A" ], [ "電子券：在聊天室拿", "按「把兌換碼傳給我們」，聊天室會先幫你打好兌換碼，按送出就可以。我們確認後，在聊天室給你電子券代碼。", "B" ] ];
+
+const HELP_QA = [ [ "找不到店家編號怎麼辦？", "在店家欄直接打店名的前兩三個字，就會跳出候選。真的找不到就留空，點數照給，只是那一次不會有戳印。" ], [ "被退件怎麼辦？", "「我的紀錄」上方會出現提示，寫明原因。重拍一次上傳就好，退件那次<b>不會佔用你的次數</b>。" ], [ "照片拍不清楚會怎樣？", "以看得到的件數計算。填 5 件但只看得出 3 件，就算 3 件，不會退件，也不會補回差額。" + "所以拍的時候把每一件都擺進去。" ], [ "送出後發現填錯了？", "送出後不能修改。等審核結果出來，如果被退件就重傳；如果通過了，請到聊天室告訴我們。" ] ];
+
+function hStep(no, title, desc) {
+ return '<div class="h-step"><b>' + esc(String(no)) + '</b><span><span class="hs">' + esc(title) + '</span><span class="hd">' + desc + "</span></span></div>";
+}
+
+function hCard(cls, title, inner) {
+ return '<div class="h-card"><h3 class="h-h ' + cls + '">' + esc(title) + "</h3>" + inner + "</div>";
+}
+
+function openHelp() {
+ $("help-body").innerHTML = hCard("r", "從哪裡開始", HELP_ENTRY.map(x => hStep(x[0], x[1], x[2])).join("")) + hCard("r", "上傳一次，五步驟", HELP_STEPS.map((x, i) => hStep(i + 1, x[0], x[1])).join("")) + hCard("r", "送出之後", '<p class="h-p r">約 <b>3 個工作天</b>完成審核。</p>' + '<ul class="h-ul">' + HELP_AFTER.map(x => "<li>" + x + "</li>").join("") + "</ul>") + hCard("", "點數和戳印，不一樣", '<div class="h-row">' + '<div class="h-half" style="background:var(--tint)">' + '<div class="ht" style="color:var(--deep)">點數</div>' + '<div class="hz" style="color:#1b5075">拿來<b>換東西</b>。<br>換掉就減少，<br>可以一直累積。</div>' + "</div>" + '<div class="h-half" style="background:#f3efe2">' + '<div class="ht" style="color:var(--brown-d)">戳印</div>' + '<div class="hz" style="color:var(--ink2)">今年限定的<b>紀念</b>。<br>蓋上就留著，<br>集滿有額外回饋。</div>' + "</div>" + "</div>") + hCard("r", "怎麼換東西", HELP_REDEEM.map((x, i) => hStep(x[2] || i + 1, x[0], x[1])).join("")) + hCard("b", "常見問題", HELP_QA.map(x => '<p class="h-q">' + esc(x[0]) + '</p><p class="h-a">' + x[1] + "</p>").join("")) + '<div class="h-ask"><div class="h-at">還是不確定怎麼做？</div>' + '<p class="h-ap">直接在聊天室問我們，上班時間會回覆。</p>' + '<button type="button" class="h-ab" onclick="askUs()">' + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" ' + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"></path>' + "</svg>回聊天室問我們</button>" + '<p class="h-note" id="help-note" style="display:none"></p></div>';
+ $("help").classList.add("show");
+}
+
+function closeHelp() {
+ $("help").classList.remove("show");
+}
+
+const OA_FALLBACK = "@demo";
+
+function oaId() {
+ const id = String(CONF && CONF.oaId || OA_FALLBACK || "").trim();
+ if (!id) return "";
+ return id.charAt(0) === "@" ? id : "@" + id;
+}
+
+function askUs() {
+ try {
+  if (window.liff && liff.isInClient && liff.isInClient()) {
+   liff.closeWindow();
+   return;
+  }
+ } catch (e) {}
+ const id = oaId();
+ if (id) {
+  try {
+   demoLine();
+   return;
+  } catch (e) {}
+ }
+ const n = $("help-note");
+ if (n) {
+  n.textContent = id ? "開不起來，請直接回 LINE 搜尋 " + id + " 傳訊息給我們。" : "請回到本官方帳號的聊天室傳訊息給我們。";
+  n.style.display = "block";
+ }
+}
+
+const LIFF_ID = "demo";
+
+const API = "demo:";
+
+const VERSION = "2026-12-25a";
+
+const TASK_UI = {
+ A: {
+  ic: '<path d="M6 7h12l-1.2 12.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.5Z"></path><path d="M5 4h14"></path>',
+  desc: "帶環保杯、餐盒或購物袋到合作店家消費",
+  kw: "環保杯・餐盒・購物袋",
+  p1: "自備容器照片（必要）",
+  g1: "請讓<b>自備的容器</b>與店家的<b>認證標章</b>同時入鏡。若回報多件，請一起拍進同一張照片。",
+  p2: "當日消費證明（建議）",
+  g2: "發票、收據或訂單畫面。附上可加快審核，也能避免被誤判為重複上傳。",
+  ex: "自備保溫瓶裝豆漿，標章在櫃台右側"
+ },
+ B: {
+  ic: '<path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path><path d="M9 8V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"></path>',
+  desc: "自備盥洗用品或水瓶入住本市旅宿",
+  kw: "盥洗用品・水瓶",
+  sub: "這次自備了什麼？",
+  subGuide: "兩種都做了的話，<b>請分成兩次上傳</b>，點數與戳印各自計算。",
+  p1: "自備小樣照片（必要）",
+  g1: "請拍下你<b>自己帶的盥洗用品或水瓶</b>，最好與旅宿房間或櫃台一起入鏡。",
+  p2: "住宿證明（必要）",
+  g2: "訂房確認畫面或住宿收據，需可看出<b>旅宿名稱與入住日期</b>。旅宿由你自行填寫，故此項為必要。",
+  ex: "住兩晚，牙刷和毛巾都是自己帶的"
+ },
+ C: {
+  ic: '<path d="M15.5 4a5 5 0 0 0-4.6 7l-6.4 6.4 2.1 2.1L13 13.1A5 5 0 1 0 15.5 4Z"></path>',
+  desc: "交換、購買二手或維修物品，延長物品壽命",
+  kw: "交換・二手・維修",
+  sub: "減量作為類型",
+  subGuide: "請選擇你這次做的是哪一種。<b>捐出或交換物品</b>、<b>購買二手物</b>、<b>把壞掉的東西修好</b>都算。",
+  p1: "物品照片（必要）",
+  g1: "請拍下<b>交換／購買／維修的物品</b>。維修類請盡量拍出修復後的樣子。",
+  p2: "地點或單據照片（建議）",
+  g2: "據點招牌、二手市集現場、購買收據或維修單據皆可。",
+  ex: "電風扇送修，換了馬達，現在可以用"
+ },
+ D: {
+  ic: '<rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path>',
+  desc: "完成減塑easy life 平台登錄，一次可得 5 點",
+  kw: "環境部平台登錄",
+  p1: "登錄完成截圖（必要）",
+  g1: "請至<b>減塑easy life 平台</b>完成登錄後，截取<b>顯示登錄完成的畫面</b>並上傳。畫面需可看出帳號已完成註冊。",
+  p2: "補充截圖（選填）",
+  g2: "若一張畫面看不清楚，可再附一張佐證。",
+  ex: "登錄時用的是手機號碼，不是信箱",
+  shot: "選擇截圖"
+ }
+};
+
+let uid = "", uname = "", idToken = "", accessToken = "", task = "", subtype = "", ph1 = "", ph2 = "";
+
+let CONF = null, counts = {}, STORES = [], ONCE = {}, EASY = false;
+
+let booted = false;
+
+function $(i) {
+ return document.getElementById(i);
+}
+
+function setStatus(m, c) {
+ bootDone();
+ const b = $("boot"), k = $("skeleton");
+ if (b) b.style.display = "none";
+ if (k) k.style.display = "none";
+ const e = $("status");
+ e.style.display = "";
+ e.textContent = m;
+ e.className = c;
+}
+
+const BOOT_STEPS = [ [ 12, "正在連線…", "第一次開啟需要幾秒鐘" ], [ 40, "已辨識身分", "正在讀取你的點數與本週額度" ], [ 72, "快好了…", "整理任務資料中" ], [ 100, "完成", "" ] ];
+
+let bootTimer = null;
+
+function bootStep(i) {
+ const s = BOOT_STEPS[i];
+ if (!s) return;
+ const bar = $("boot-bar-i"), tx = $("boot-tx"), sub = $("boot-sub");
+ if (bar) bar.style.width = s[0] + "%";
+ if (tx) tx.textContent = s[1];
+ if (sub) sub.textContent = s[2];
+}
+
+function bootAutoAdvance() {
+ let i = 0;
+ bootStep(0);
+ bootTimer = setInterval(() => {
+  if (i < 2) bootStep(++i);
+ }, 1400);
+}
+
+function bootDone() {
+ if (bootTimer) {
+  clearInterval(bootTimer);
+  bootTimer = null;
+ }
+}
+
+function checkVersion(serverVer) {
+ if (!serverVer || serverVer === VERSION) return true;
+ let tried = false;
+ try {
+  tried = new URLSearchParams(location.search).get("vt") === "1";
+ } catch (e) {}
+ if (tried) {
+  setStatus("頁面版本較舊（本頁 " + VERSION + "，後端 " + serverVer + "）。\n\n" + "多半是 Apps Script 改了程式但沒有重新部署，\n" + "或三個版本號沒有改成一致。\n\n" + "民眾若看到此畫面，請關閉後從 LINE 選單重新開啟。", "fail");
+  return false;
+ }
+ try {
+  const u = new URL(location.href);
+  u.searchParams.set("v", serverVer);
+  u.searchParams.set("vt", "1");
+  location.replace(u.toString());
+ } catch (e) {
+  location.replace(location.pathname + "?v=" + encodeURIComponent(serverVer) + "&vt=1");
+ }
+ return false;
+}
+
+window.addEventListener("error", function(ev) {
+ try {
+  setStatus("頁面發生錯誤，無法載入。\n\n" + (ev.message || "") + "\n\n請關閉後重新開啟，若持續發生請告知承辦人員。", "fail");
+ } catch (e) {}
+});
+
+window.addEventListener("unhandledrejection", function(ev) {
+ try {
+  const r = ev.reason;
+  setStatus("連線發生問題，無法載入。\n\n" + (r && (r.message || r) || "") + "\n\n請稍後再試一次。", "fail");
+ } catch (e) {}
+});
+
+let NOTES = [], noticeId = "", noticeT = [];
+
+function noticeDay() {
+ const d = new Date;
+ return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+
+function noticeEsc(s) {
+ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+ }[c]));
+}
+
+function noticeBar(txt, hot, more) {
+ const b = $("nt-bar");
+ b.innerHTML = "<b>" + noticeEsc(txt) + "</b>" + (more ? "<span>看說明</span>" : "");
+ b.classList.toggle("hot", !!hot);
+ b.classList.add("on");
+}
+
+function noticeSet(m, quiet) {
+ noticeT.forEach(clearTimeout);
+ noticeT = [];
+ $("nt-bar").classList.remove("on", "hot");
+ NOTES = m && m.notes || [];
+ if (m && m.state === "testing") {
+  noticeBar("測試中：民眾現在看到的是「系統更新中」");
+  return;
+ }
+ if (!NOTES.length) return;
+ const n = NOTES[0];
+ noticeBar(n.bar, false, true);
+ $("nt-t").textContent = n.title;
+ $("nt-b").innerHTML = NOTES.map((x, i) => '<div class="nt-b">' + (i ? "<h3>" + noticeEsc(x.title) + "</h3>" : "") + (x.when ? '<div class="nt-w">' + noticeEsc(x.when) + "</div>" : "") + (x.text ? '<p class="nt-t">' + noticeEsc(x.text) + "</p>" : "") + (x.lines.length ? "<ul>" + x.lines.map(l => "<li>" + noticeEsc(l) + "</li>").join("") + "</ul>" : "") + "</div>").join("");
+ if (n.p) {
+  const left = n.p - m.now, warn = left - (m.closeMin || 10) * 6e4, late = t => t > 0 && t < 2e9;
+  const soon = () => noticeBar(n.when.split(" 到 ")[0].replace(" 開始", "") + " 開始更新，請在那之前送出", true, true);
+  if (warn <= 0) soon(); else if (late(warn)) noticeT.push(setTimeout(soon, warn));
+  if (late(left)) noticeT.push(setTimeout(() => noticeBar("系統更新中，現在先不要送出。照片留在手機裡，恢復後再上傳", true, true), left));
+ }
+ noticeId = JSON.stringify(NOTES.map(x => [ x.when, x.text ]));
+ let seen = "";
+ try {
+  seen = localStorage.getItem("notice") || "";
+ } catch (e) {}
+ if (!quiet && seen !== noticeDay() + noticeId) noticeOpen();
+}
+
+function noticeOpen() {
+ if (!NOTES.length) return;
+ $("nt").classList.add("on");
+ document.querySelector(".nt-in").focus();
+}
+
+function noticeClose() {
+ $("nt").classList.remove("on");
+ try {
+  localStorage.setItem("notice", noticeDay() + noticeId);
+ } catch (e) {}
+}
+
+document.addEventListener("keydown", e => {
+ if (e.key === "Escape" && $("nt").classList.contains("on")) noticeClose();
+});
+
+function pauseShow(m) {
+ bootDone();
+ $("nt").classList.remove("on");
+ $("mt").innerHTML = '<div class="mt-in"><img src="../s/kv.jpg" alt="嘉eat永續新生活" onerror="this.remove()">' + "<h1>" + noticeEsc(m.title) + '</h1><div class="mt-w">' + noticeEsc(m.when) + "</div>" + '<div class="mt-l">' + (m.lines || []).map(l => "<p>" + noticeEsc(l) + "</p>").join("") + "</div>" + '<button type="button" class="mt-go" onclick="location.reload()">重新整理</button>' + (liff.isInClient() ? '<button type="button" class="mt-x" onclick="liff.closeWindow()">回聊天室</button>' : "") + "</div>";
+ $("mt").classList.add("on");
+}
+
+function go(path) {
+ location.href = path + "?v=" + encodeURIComponent(VERSION);
+}
+
+let sendTick = null;
+
+function sendState(on) {
+ const btn = $("send"), bar = $("sendbar"), warn = $("sendwarn");
+ if (sendTick) {
+  clearTimeout(sendTick);
+  sendTick = null;
+ }
+ if (!on) {
+  btn.disabled = false;
+  btn.classList.remove("busy");
+  btn.textContent = "送出";
+  if (bar) bar.style.display = "none";
+  if (warn) warn.style.display = "none";
+  return;
+ }
+ btn.disabled = true;
+ btn.classList.add("busy");
+ btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>正在上傳…';
+ if (bar) bar.style.display = "block";
+ if (warn) warn.style.display = "block";
+ sendTick = setTimeout(function() {
+  btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span>還在處理，請再等一下…';
+ }, 6e3);
+}
+
+async function api(body) {
+ const r = await fetch(API, {
+  method: "POST",
+  headers: {
+   "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(Object.assign({
+   userId: uid,
+   idToken,
+   accessToken
+  }, body))
+ });
+ return await r.json();
+}
+
+function preSeal(name, cat) {
+ const col = cat === "lock" ? "#8f8574" : cat === "self" ? "#226699" : "#8b6f47";
+ const dim = cat === "lock" ? ".5" : ".42";
+ return '<svg class="preview-stamp" width="64" height="64" viewBox="0 0 200 200" ' + 'role="img" aria-label="' + (cat === "lock" ? "這次沒有戳印" : esc(String(name || "")) + "戳印，審核通過後取得") + '">' + '<circle cx="100" cy="100" r="92" fill="none" stroke="' + col + '" stroke-width="5" ' + 'stroke-linecap="round" stroke-dasharray="9 20" opacity="' + dim + '"/>' + '<circle cx="100" cy="100" r="78" fill="none" stroke="' + col + '" stroke-width="3" opacity="' + dim + '"/>' + '<text x="100" y="102" text-anchor="middle" dominant-baseline="central" ' + 'font-size="74" font-weight="900" fill="' + col + '" opacity="' + dim + '">？</text>' + "</svg>";
+}
+
+function preSealDrawn(name, cat) {
+ const col = cat === "lock" ? "#8f8574" : cat === "self" ? "#226699" : "#8b6f47";
+ const ring = cat === "self" ? "#cfc6b4" : "#d3c3a8";
+ const lock = cat === "lock";
+ const n = String(name || "");
+ const half = Math.ceil(n.length / 2);
+ const l1 = n.length <= 2 ? n : n.slice(0, half);
+ const l2 = n.length <= 2 ? "" : n.slice(half);
+ const fs = lock ? 72 : l1.length >= 3 || l2.length >= 3 ? 40 : 50;
+ const ls = lock ? 0 : fs === 50 ? 6 : 3;
+ const y1 = l2 ? fs === 50 ? 72 : 74 : 100;
+ const y2 = fs === 50 ? 128 : 126;
+ return '<svg class="preview-stamp" width="64" height="64" viewBox="0 0 200 200" ' + 'role="img" aria-label="' + (cat === "lock" ? "這次沒有戳印" : esc(n) + "戳印，尚未取得") + '"' + (cat === "lock" ? ' style="opacity:.5"' : "") + ">" + '<defs><filter id="inkP" x="-25%" y="-25%" width="150%" height="150%">' + '<feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="5" result="n"/>' + '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.8" ' + 'xChannelSelector="R" yChannelSelector="G"/></filter></defs>' + '<circle cx="100" cy="100" r="92" fill="none" stroke="' + ring + '" stroke-width="5" ' + 'stroke-linecap="round" stroke-dasharray="9 20"/>' + "<g" + (lock ? "" : ' transform="rotate(-5 100 100)" filter="url(#inkP)"') + ' fill="' + col + '">' + '<circle cx="100" cy="100" r="78" fill="none" stroke="' + col + '" stroke-width="3"/>' + '<text x="100" y="' + y1 + '" text-anchor="middle" dominant-baseline="central" ' + 'font-size="' + fs + '" font-weight="900" letter-spacing="' + ls + '">' + esc(l1) + "</text>" + (l2 ? '<text x="100" y="' + y2 + '" text-anchor="middle" dominant-baseline="central" ' + 'font-size="' + fs + '" font-weight="900" letter-spacing="' + ls + '">' + esc(l2) + "</text>" : "") + "</g></svg>";
+}
+
+function esc(x) {
+ return String(x == null ? "" : x).replace(/[&<>"]/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;"
+ }[c]));
+}
+
+function refreshPreStamp() {
+ const box = $("pre-stamp");
+ if (!CONF || !CONF.stampEnabled || !CONF.stampCfg || !task) {
+  box.style.display = "none";
+  return;
+ }
+ const cfg = CONF.tasks[task];
+ $("card-nostamp").style.display = task === "D" ? "flex" : "none";
+ let stype = "";
+ if (cfg.needStore && storeOK && window.STORE_TYPE) stype = window.STORE_TYPE;
+ let hit = null;
+ for (const id in CONF.stampCfg) {
+  const c = CONF.stampCfg[id];
+  let ok = false;
+  if (c.by === "storeType") ok = !!stype && (c.types || []).indexOf(stype) >= 0; else if (c.by === "subtype") ok = task === c.task && !!subtype && (c.subs || []).indexOf(subtype) >= 0; else if (c.by === "task") ok = task === c.task;
+  if (!ok) continue;
+  if (c.open && c.open.length && c.open.indexOf((new Date).getMonth() + 1) < 0) continue;
+  if (window.HELD && window.HELD[id]) continue;
+  hit = {
+   code: id,
+   name: c.name,
+   cat: c.cat,
+   why: c.by === "storeType" ? "依店家類型「" + stype + "」判定" : c.by === "subtype" ? "依任務線＋自備類型判定" : "三種類型皆可取得"
+  };
+  break;
+ }
+ if (!hit && cfg.needStore && !storeOK) {
+  box.className = "stamp-pre none";
+  $("pre-ring").innerHTML = preSeal("？", "lock");
+  $("pre-txt").innerHTML = '這次<b>不會獲得戳印</b><br><span class="why">' + "戳印要依店家類型判定。填入店家後，這裡會顯示你這次可拿到哪一枚。</span>";
+  box.style.display = "flex";
+  return;
+ }
+ if (!hit) {
+  box.style.display = "none";
+  return;
+ }
+ box.className = "stamp-pre" + (hit.cat === "self" ? "" : " brown");
+ $("pre-ring").innerHTML = preSeal(hit.name, hit.cat);
+ const nth = (window.STAMP_N || 0) + 1;
+ $("pre-txt").innerHTML = "這次通過後可獲得<br><b>「" + esc(hit.name) + "」戳印</b><br>" + '<span class="why">' + esc(hit.why) + "・你的第 " + nth + " 枚</span>";
+ box.style.display = "flex";
+}
+
+async function boot() {
+ try {
+  try {
+   fetch(API + "?action=ping", {
+    mode: "no-cors",
+    cache: "no-store"
+   });
+  } catch (e) {}
+  bootAutoAdvance();
+  await liff.init({
+   liffId: LIFF_ID
+  });
+  if (!liff.isLoggedIn()) {
+   liff.login({
+    redirectUri: location.href
+   });
+   return;
+  }
+  const p = await liff.getProfile();
+  uid = p.userId;
+  uname = p.displayName;
+  try {
+   idToken = liff.getIDToken() || "";
+  } catch (e) {
+   idToken = "";
+  }
+  try {
+   accessToken = liff.getAccessToken() || "";
+  } catch (e) {
+   accessToken = "";
+  }
+  bootStep(1);
+  $("who").textContent = uname;
+  if (p.pictureUrl) $("ava").src = p.pictureUrl;
+  $("head").style.display = "flex";
+  if (!liff.isInClient()) $("close-btn").style.display = "none";
+  const bd = await api({
+   action: "boot",
+   displayName: uname,
+   slim: true
+  });
+  bootStep(2);
+  if (!bd.ok && bd.maint) {
+   pauseShow(bd.maint);
+   return;
+  }
+  if (!bd.ok) {
+   setStatus(bd.error || "載入失敗", "fail");
+   return;
+  }
+  if (!checkVersion(bd.config && bd.config.clientVersion)) return;
+  CONF = bd.config;
+  STORES = bd.stores || [];
+  storesReady = true;
+  if ($("store").value.trim()) chkStore();
+  for (const k in CONF.itemKinds) counts[k] = 0;
+  if (bd.me && bd.me.ok) {
+   $("pts").textContent = "目前 " + bd.me.points + " 點・" + bd.me.level + " ›";
+   window.WEEK = bd.me.week || {};
+   ONCE = bd.me.onceDone || {};
+   EASY = !!bd.me.easyLife;
+   window.STAMP_N = bd.me.stampCount || 0;
+   window.HELD = {};
+   (bd.me.stamps || []).forEach(function(x) {
+    if (x.got) window.HELD[x.code] = 1;
+   });
+  } else {
+   window.WEEK = {};
+   ONCE = {};
+   EASY = false;
+   window.STAMP_N = 0;
+   window.HELD = {};
+  }
+  renderTasks();
+  bootStep(3);
+  bootDone();
+  $("boot").style.display = "none";
+  $("skeleton").style.display = "none";
+  booted = true;
+  noticeSet(bd.maint, !!(bd.me && bd.me.ok && bd.me.needConsent));
+  if (bd.me && bd.me.ok && bd.me.needConsent) {
+   showGate(!!bd.me.returning);
+   return;
+  }
+  $("form").style.display = "block";
+  renderProg();
+  setStatus("✓ 已辨識身分，請由第 1 步開始", "ok");
+ } catch (err) {
+  setStatus("無法取得 LINE 身分\n請從 LINE 的選單重新開啟本頁\n\n" + (err && err.message ? err.message : err), "fail");
+ }
+}
+
+let gStep = 1;
+
+let gPhoto = null;
+
+let gReside = null;
+
+let gOther = false;
+
+let gBack = false;
+
+let gSaving = false;
+
+function gcfg() {
+ return CONF && CONF.consent || null;
+}
+
+function showGate(returning) {
+ gBack = !!returning;
+ gStep = 1;
+ gPhoto = null;
+ gReside = null;
+ gOther = false;
+ gSaving = false;
+ $("form").style.display = "none";
+ $("prog").classList.remove("show");
+ $("gate").style.display = "block";
+ renderGate();
+}
+
+function gExit() {
+ $("gate").style.display = "none";
+ $("gate").innerHTML = "";
+ $("form").style.display = "block";
+ renderProg();
+ setStatus("✓ 謝謝，接下來請由第 1 步開始", "ok");
+ try {
+  window.scrollTo({
+   top: 0,
+   behavior: "auto"
+  });
+ } catch (e) {
+  window.scrollTo(0, 0);
+ }
+}
+
+function gOpt(name, val, lead, rest, on, sub) {
+ return '<label class="g-opt' + (on ? " on" : "") + '">' + '<input type="radio" name="' + name + '" value="' + esc(val) + '"' + (on ? " checked" : "") + " onchange=\"gPick('" + name + "',this.value)\">" + '<span class="tx">' + (lead ? "<b>" + esc(lead) + "</b>" : "") + esc(rest || "") + (sub ? '<span class="g-hint">　' + esc(sub) + "</span>" : "") + "</span></label>";
+}
+
+function gPick(name, val) {
+ if (name === "gphoto") {
+  gPhoto = val === "y";
+ } else {
+  const c = gcfg();
+  if (val === c.RESIDE_OTHER) {
+   gOther = true;
+   gReside = null;
+  } else {
+   gOther = false;
+   gReside = val;
+  }
+ }
+ renderGate();
+}
+
+function gCity(i) {
+ const c = gcfg();
+ gReside = c.RESIDE_LIST[i];
+ renderGate();
+}
+
+function gNotice(c) {
+ return c.ITEMS.map(function(it) {
+  const body = it.list ? "<ul>" + it.list.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "<span>" + esc(it.t) + "</span>";
+  return '<div class="g-it"><b>' + esc(it.h) + "</b>" + body + "</div>";
+ }).join("");
+}
+
+function gPhotoCard(c, no) {
+ return '<div class="card">' + '<div class="g-sec">' + (no ? esc(no) + " " : "") + esc(c.PHOTO_TITLE) + '<span class="g-must">' + esc(c.PHOTO_MUST) + "</span></div>" + '<p class="g-lead" style="margin-bottom:12px">' + esc(c.PHOTO_NOTE) + "</p>" + gOpt("gphoto", "y", c.PHOTO_YES_B, c.PHOTO_YES_T, gPhoto === true) + gOpt("gphoto", "n", c.PHOTO_NO_B, c.PHOTO_NO_T, gPhoto === false) + '<div class="note-opt" style="margin-top:11px">' + esc(c.PHOTO_AFTER) + "</div>" + "</div>";
+}
+
+function gResideCard(c, no) {
+ let h = '<div class="card">';
+ if (no) h += '<div class="g-sec">' + esc(no) + " " + esc(c.RESIDE_TITLE) + "</div>";
+ c.RESIDE_TOP.forEach(function(v) {
+  h += gOpt("greside", v, v, "", !gOther && gReside === v);
+ });
+ h += gOpt("greside", c.RESIDE_OTHER, c.RESIDE_OTHER, "", gOther, gOther ? "" : c.RESIDE_HINT);
+ if (gOther) {
+  h += '<div class="g-city-l">請選你住的縣市</div><div class="g-city">';
+  c.RESIDE_LIST.forEach(function(v, i) {
+   h += '<button type="button" aria-pressed="' + (gReside === v) + '"' + (gReside === v ? ' class="on"' : "") + ' onclick="gCity(' + i + ')">' + esc(v) + "</button>";
+  });
+  h += "</div>";
+ }
+ h += gOpt("greside", c.RESIDE_NONE, "", c.RESIDE_NONE, !gOther && gReside === c.RESIDE_NONE);
+ return h + "</div>";
+}
+
+function gWhy(c) {
+ return '<div class="g-why"><b>' + esc(c.RESIDE_WHY_H) + "</b>" + esc(c.RESIDE_WHY) + "</div>";
+}
+
+function gBtn(label, ready) {
+ return '<button type="button" class="btn" id="g-go"' + (ready && !gSaving ? "" : " disabled") + ' onclick="gNext()">' + esc(gSaving ? "處理中…" : label) + "</button>";
+}
+
+function renderGate() {
+ const c = gcfg();
+ if (!c) {
+  setStatus("載入設定失敗，請重新開啟本頁", "fail");
+  return;
+ }
+ let h = '<div class="g-err" id="g-err"></div>';
+ if (gBack) {
+  h += '<div class="g-back"><b>' + esc(c.BACK_TITLE) + "</b>" + esc(c.BACK_NOTE) + "</div>";
+  h += '<h2 class="g-h">補兩件事就可以繼續</h2>';
+  h += '<details class="card g-fold"><summary>' + esc(c.TITLE) + '<span class="more">展開</span></summary>' + '<div class="inner">' + gNotice(c) + "</div></details>";
+  h += gResideCard(c, "①");
+  h += gPhotoCard(c, "②");
+  h += gBtn("完成，繼續上傳", gReside !== null && gPhoto !== null);
+  $("gate").innerHTML = h;
+  return;
+ }
+ h += '<div class="g-prog"><i class="on"></i><i' + (gStep === 2 ? ' class="on"' : "") + "></i><span>第 " + gStep + " 步，共 2 步</span></div>";
+ if (gStep === 1) {
+  h += '<h2 class="g-h">' + esc(c.LEAD) + "</h2>";
+  h += '<p class="g-lead">' + esc(c.INTRO) + "</p>";
+  h += '<div class="card"><div class="g-sec">' + esc(c.TITLE) + "</div>" + gNotice(c) + "</div>";
+  h += gPhotoCard(c);
+  h += gBtn("下一步：填居住地", gPhoto !== null);
+  if (gPhoto === null) h += '<div class="g-foot">還沒選照片使用時，這顆鈕是灰的</div>';
+ } else {
+  h += '<h2 class="g-h">' + esc(c.RESIDE_TITLE) + "</h2>";
+  h += '<p class="g-lead">' + esc(c.RESIDE_NOTE) + "</p>";
+  h += gResideCard(c);
+  h += gWhy(c);
+  h += gBtn("完成，開始上傳", gReside !== null);
+  h += '<button type="button" class="g-prev" onclick="gPrev()">‹ 回上一步</button>';
+ }
+ $("gate").innerHTML = h;
+}
+
+function gPrev() {
+ gStep = 1;
+ renderGate();
+ try {
+  window.scrollTo(0, 0);
+ } catch (e) {}
+}
+
+function gErr(msg) {
+ const b = $("g-err");
+ if (!b) {
+  alert(msg);
+  return;
+ }
+ b.textContent = msg;
+ b.style.display = "block";
+ try {
+  b.scrollIntoView({
+   block: "center",
+   behavior: "smooth"
+  });
+ } catch (e) {}
+}
+
+async function gNext() {
+ if (!gBack && gStep === 1) {
+  if (gPhoto === null) return;
+  gStep = 2;
+  renderGate();
+  try {
+   window.scrollTo({
+    top: 0,
+    behavior: "auto"
+   });
+  } catch (e) {
+   window.scrollTo(0, 0);
+  }
+  return;
+ }
+ if (gReside === null || gPhoto === null) return;
+ gSaving = true;
+ renderGate();
+ try {
+  const d = await api({
+   action: "consent",
+   displayName: uname,
+   reside: gReside,
+   photoOk: gPhoto
+  });
+  if (!d || !d.ok) {
+   gSaving = false;
+   renderGate();
+   gErr(d && d.error || "儲存失敗，請再試一次");
+   return;
+  }
+  gExit();
+ } catch (err) {
+  gSaving = false;
+  renderGate();
+  gErr("連線不順，請再按一次。\n" + (err && err.message ? err.message : err));
+ }
+}
+
+function mustRed(t) {
+ return String(t).replace(/（必要）|（必填）/g, '<span class="req">$&</span>');
+}
+
+function renderTasks() {
+ const box = $("tasks");
+ box.innerHTML = "";
+ Object.keys(CONF.tasks).forEach(k => {
+  const cfg = CONF.tasks[k], ui = TASK_UI[k] || {};
+  const wk = (window.WEEK || {})[k] || {};
+  const st = wk.status || "";
+  const doneOnce = cfg.once && !!st;
+  const passedOnce = cfg.once && st === "通過";
+  const full = !!wk.full || !!doneOnce;
+  const limTxt = cfg.once ? passedOnce ? "已完成，不可重複" : st ? "審核中，通過後可得 " + cfg.points + " 點" : "每人限一次・" + cfg.points + " 點" : full ? cfg.monthly > 0 ? "本月已達上限" : "本週已達上限" : cfg.monthly > 0 ? "本月 " + (wk.monthUsed || 0) + " / " + cfg.monthly + " 次" : cfg.weekly > 0 ? "本週 " + (wk.used || 0) + " / " + cfg.weekly + " 次" : "不限次數";
+  const d = document.createElement("div");
+  d.className = "task" + (full ? " done" : "");
+  const title = cfg.name;
+  d.innerHTML = '<svg class="em" viewBox="0 0 24 24" fill="none" stroke="' + (full ? "#5e564a" : "#226699") + '" ' + 'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ui.ic || "") + "</svg>" + '<div class="bd">' + '<div class="hd"><span class="tt">' + esc(title) + "</span>" + '<span class="lim2">' + esc(limTxt) + "</span></div>" + '<div class="kw">' + esc(ui.kw || ui.desc || "") + "</div>" + '<div class="td">' + (ui.desc || "") + "</div>" + '<div class="lim">' + esc(limTxt) + "</div>" + "</div>";
+  if (!full) d.onclick = () => selTask(k, d);
+  box.appendChild(d);
+ });
+}
+
+function openTasks(open) {
+ $("tasks").classList.toggle("picked", !open);
+ $("g-task").style.display = open ? "" : "none";
+}
+
+function selTask(k, el) {
+ if (k === task) {
+  openTasks(false);
+  return;
+ }
+ task = k;
+ subtype = "";
+ document.querySelectorAll(".task").forEach(x => x.classList.remove("on"));
+ el.classList.add("on");
+ $("form").classList.remove("pre");
+ openTasks(false);
+ const card = $("tasks").parentNode, top = card.getBoundingClientRect().top - $("prog").offsetHeight - 10;
+ if (top < 0) window.scrollBy(0, top);
+ const cfg = CONF.tasks[k], ui = TASK_UI[k] || {};
+ $("card-items").style.display = cfg.multi ? "block" : "none";
+ $("card-store").style.display = cfg.needStore ? "block" : "none";
+ $("card-sub").style.display = cfg.needSub ? "block" : "none";
+ $("card-lodging").style.display = cfg.needLodging ? "block" : "none";
+ if (!cfg.needLodging) $("lodging").value = "";
+ let step = 1;
+ const nos = {};
+ if (cfg.multi) nos.items = ++step;
+ if (cfg.needSub) nos.sub = ++step;
+ if (cfg.needStore) nos.store = ++step;
+ if (cfg.needLodging) nos.lodging = ++step;
+ nos.p1 = ++step;
+ nos.p2 = ++step;
+ const rate = CONF && CONF.bonusRate || 1.5;
+ const bname = CONF && CONF.bonusName || "環保杯";
+ if (cfg.multi) {
+  $("card-einv").style.display = "block";
+  $("einv-label").style.display = EASY ? "flex" : "none";
+  $("einv-no").style.display = EASY ? "none" : "block";
+  if (EASY) {
+   $("einv-s").textContent = "勾選後，" + bname + "點數 " + rate + " 倍";
+  } else {
+   $("einv-check").checked = false;
+   const dst = ((window.WEEK || {})["D"] || {}).status || "";
+   $("einv-no").innerHTML = "<b>電子發票加成</b>　" + (dst ? "你的減塑easy life 登錄還在審核，通過後就能用。" : "先完成「減塑easy life 登錄」任務，之後附電子發票，" + esc(bname) + "點數 " + rate + " 倍。");
+  }
+  const ex = [ 2, 3, 4 ].map(k => k + " 件算 " + calcB(k, rate) + " 點").join("、");
+  $("einv-hint").innerHTML = "<b>" + esc(bname) + "</b>：" + esc(ex) + "。不滿 1 點的部分捨去，所以要 2 件以上才看得到加成。<br>" + "餐盒與購物袋維持一件 1 點。只算這一次上傳，不會回溯。<br>" + "審核時會確認第二張是不是電子發票。不是的話照原本件數計點，不會退件。";
+ } else {
+  $("card-einv").style.display = "none";
+  $("einv-check").checked = false;
+ }
+ if (cfg.multi) renderItems();
+ if (cfg.needSub) {
+  renderSubs(k);
+  $("lbl-sub").innerHTML = '<span class="step-no">' + nos.sub + "</span>" + (ui.sub || "類型");
+  $("g-sub").innerHTML = ui.subGuide || "";
+ }
+ if (cfg.multi) $("card-items").querySelector(".lbl .step-no").textContent = nos.items;
+ if (cfg.needStore) $("card-store").querySelector(".lbl .step-no").textContent = nos.store;
+ if (cfg.needLodging) $("lbl-lodging").innerHTML = '<span class="step-no">' + nos.lodging + "</span>入住旅宿";
+ $("lbl-p1").innerHTML = '<span class="step-no">' + nos.p1 + "</span>" + mustRed(ui.p1 || "主要照片（必要）");
+ $("g-p1").innerHTML = ui.g1 || "";
+ $("lbl-p2").innerHTML = '<span class="step-no">' + nos.p2 + "</span>" + mustRed(ui.p2 || "佐證照片（建議）");
+ $("g-p2").innerHTML = ui.g2 || "";
+ $("note").placeholder = ui.ex ? "照片看不清楚或有特殊情況可以寫。例如：" + ui.ex : "";
+ [ [ 1, ph1 ], [ 2, ph2 ] ].forEach(x => {
+  const t = $("in" + x[0]).querySelector(".tx");
+  if (!x[1] && t) t.textContent = ui.shot || "拍照或選擇照片";
+ });
+ check();
+}
+
+const SUB_UI = {
+ B1: {
+  de: "牙刷、毛巾、沐浴用品",
+  ic: '<path d="M8 9h4v11H8z"></path><path d="M9 6h2v3H9z"></path><path d="M14 11h4v9h-4z"></path><path d="M15 8h2v3h-2z"></path>'
+ },
+ B2: {
+  de: "不使用房內瓶裝水",
+  ic: '<path d="M10 3h4v3h-4z"></path><path d="M9 6h6v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"></path><path d="M9 12h6"></path>'
+ }
+};
+
+function renderSubs(taskKey) {
+ const box = $("subs");
+ const keys = Object.keys(CONF.subtypes).filter(k => k.charAt(0) === taskKey);
+ const big = keys.length <= 2 && keys.every(k => SUB_UI[k]);
+ box.className = "subs" + (big ? " big" : "");
+ box.innerHTML = "";
+ keys.forEach(k => {
+  const b = document.createElement("div");
+  b.className = "sub";
+  if (big) {
+   const u = SUB_UI[k];
+   b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#226699" stroke-width="1.6" ' + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + u.ic + "</svg>" + '<div class="nm">' + esc(CONF.subtypes[k]) + "</div>" + '<div class="de">' + esc(u.de) + "</div>";
+  } else {
+   b.textContent = CONF.subtypes[k];
+  }
+  b.onclick = () => {
+   subtype = k;
+   document.querySelectorAll(".sub").forEach(x => x.classList.remove("on"));
+   b.classList.add("on");
+   check();
+  };
+  box.appendChild(b);
+ });
+}
+
+function renderItems() {
+ const box = $("items");
+ box.innerHTML = "";
+ Object.keys(CONF.itemKinds).forEach(k => {
+  const d = document.createElement("div");
+  d.className = "item";
+  d.innerHTML = '<div class="nm">' + CONF.itemKinds[k] + "</div>" + '<div class="stepper">' + '<button type="button" onclick="bump(\'' + k + "',-1)\">−</button>" + '<span class="n" id="n-' + k + '">' + counts[k] + "</span>" + '<button type="button" onclick="bump(\'' + k + "',1)\">＋</button></div>";
+  box.appendChild(d);
+ });
+ updTotal();
+}
+
+function bump(k, d) {
+ const tot = Object.keys(counts).reduce((a, x) => a + counts[x], 0);
+ if (d > 0 && tot >= CONF.maxItems) {
+  alert("單次最多回報 " + CONF.maxItems + " 件，請分次上傳");
+  return;
+ }
+ counts[k] = Math.max(0, counts[k] + d);
+ $("n-" + k).textContent = counts[k];
+ updTotal();
+ check();
+}
+
+function calcB(k, rate) {
+ const r = k * rate;
+ return CONF && CONF.bonusRound === "round" ? Math.round(r) : Math.floor(r);
+}
+
+function calcBonus(n) {
+ const rate = CONF && CONF.bonusRate || 1.5;
+ const mode = CONF && CONF.bonusRound || "floor";
+ const raw = n * rate;
+ if (mode === "ceil") return Math.ceil(raw);
+ if (mode === "round") return Math.round(raw);
+ return Math.floor(raw);
+}
+
+function bonusCount() {
+ const keys = CONF && CONF.bonusItems || [ "cup" ];
+ return keys.reduce((a, k) => a + (counts[k] || 0), 0);
+}
+
+function updTotal() {
+ const tot = Object.keys(counts).reduce((a, x) => a + counts[x], 0);
+ const rate = CONF && CONF.bonusRate || 1.5;
+ const name = CONF && CONF.bonusName || "環保杯";
+ const checked = EASY && $("einv-check") && $("einv-check").checked;
+ const el = $("item-total");
+ if (!checked) {
+  el.textContent = "目前 " + tot + " 件・可得 " + tot + " 點";
+  return;
+ }
+ if (!ph2) {
+  el.innerHTML = "目前 " + tot + " 件・可得 " + tot + " 點" + '<span class="warn">尚未上傳電子發票照片，加成未生效</span>';
+  return;
+ }
+ const bn = bonusCount(), other = tot - bn;
+ const pts = other + calcBonus(bn);
+ if (pts > tot) {
+  el.innerHTML = "目前 " + tot + " 件・可得 <b>" + pts + " 點</b>" + '<span class="calm">' + esc(name) + " 有加成，" + bn + " 件算 " + calcB(bn, rate) + " 點" + (other ? "；其餘 " + other + " 件算 " + other + " 點" : "") + "</span>";
+ } else if (bn === 0) {
+  el.innerHTML = "目前 " + tot + " 件・可得 " + tot + " 點" + '<span class="calm">加成僅適用' + name + "，本次未填" + name + "</span>";
+ } else {
+  el.innerHTML = "目前 " + tot + " 件・可得 " + tot + " 點" + '<span class="calm">' + name + " 需 2 件以上才看得到加成</span>";
+ }
+}
+
+let storeOK = false, storeTimer = null, storesReady = false;
+
+function matchStore(text) {
+ const c = String(text || "").trim();
+ if (!c) return {
+  hit: null,
+  near: []
+ };
+ const norm = s => /^\d+$/.test(s) ? s.length >= 3 ? s.replace(/^0+(?=\d{3})/, "") : ("00" + s).slice(-3) : String(s).toUpperCase();
+ const key = c.replace(/\s+/g, ""), nm = s => String(s.name).replace(/\s+/g, "");
+ const hit = STORES.find(s => norm(String(s.code)) === norm(c)) || STORES.find(s => nm(s) === key);
+ if (hit) return {
+  hit,
+  near: []
+ };
+ const near = STORES.filter(s => nm(s).indexOf(key) >= 0);
+ return near.length === 1 ? {
+  hit: near[0],
+  near: []
+ } : {
+  hit: null,
+  near
+ };
+}
+
+function storeCodeNow() {
+ const v = $("store").value.trim(), m = matchStore(v);
+ return m.hit ? String(m.hit.code) : v;
+}
+
+function chkStore() {
+ clearTimeout(storeTimer);
+ storeOK = false;
+ check();
+ const c = $("store").value.trim();
+ if (!c) {
+  $("storename").textContent = "";
+  $("store-sug").innerHTML = "";
+  window.STORE_TYPE = "";
+  return;
+ }
+ if (!storesReady) return;
+ storeTimer = setTimeout(() => {
+  const m = matchStore(c), hit = m.hit;
+  if (m.near.length) {
+   suggest(m.near.slice(0, 6));
+   return;
+  }
+  suggest([]);
+  if (hit) {
+   storeOK = true;
+   window.STORE_TYPE = hit.type || "";
+   $("storename").className = "storename storeok";
+   $("storename").innerHTML = "✓ " + esc(hit.name) + (hit.type ? '　<span class="stype">' + esc(hit.type) + "</span>" : "");
+  } else {
+   window.STORE_TYPE = "";
+   $("storename").className = "storename";
+   $("storename").textContent = "查不到這間店。可以留空直接送出，點數照給，只是這次沒有戳印。";
+  }
+  check();
+ }, 200);
+}
+
+function suggest(list) {
+ const box = $("store-sug");
+ if (!list.length) {
+  box.innerHTML = "";
+  return;
+ }
+ $("storename").textContent = "";
+ box.innerHTML = list.map(s => '<button type="button" onclick="useStore(\'' + String(s.code).replace(/'/g, "") + "')\">" + esc(s.name) + "　<b>" + esc(String(s.code)) + "</b></button>").join("");
+}
+
+function useStore(code) {
+ $("store").value = code;
+ $("store-sug").innerHTML = "";
+ chkStore();
+}
+
+function pick(inp, n) {
+ const f = inp.files && inp.files[0];
+ if (!f) return;
+ compress(f, dataUrl => {
+  if (n === 1) {
+   ph1 = dataUrl;
+   showImg("box1", "in1", dataUrl);
+  } else {
+   ph2 = dataUrl;
+   showImg("box2", "in2", dataUrl);
+  }
+  check();
+ }, () => {
+  inp.value = "";
+  if (n === 1 ? !ph1 : !ph2) $("in" + n).innerHTML = '<div class="ic">⚠️</div><div class="tx">這張照片打不開<br>請換一張，或直接拍照</div>'; else alert("這張照片打不開，請換一張，或直接拍照。\n先前選好的那張還在。");
+ });
+}
+
+function showImg(boxId, innerId, src) {
+ $(boxId).classList.add("has");
+ $(innerId).innerHTML = '<img src="' + src + '">';
+}
+
+function compress(file, cb, bad) {
+ const img = new Image, rd = new FileReader;
+ rd.onload = e => {
+  img.src = e.target.result;
+ };
+ rd.onerror = img.onerror = () => bad();
+ img.onload = () => {
+  const MAX = 1e3;
+  let w = img.width, h = img.height;
+  if (w > h && w > MAX) {
+   h = h * MAX / w;
+   w = MAX;
+  } else if (h >= w && h > MAX) {
+   w = w * MAX / h;
+   h = MAX;
+  }
+  const cv = document.createElement("canvas");
+  cv.width = w;
+  cv.height = h;
+  cv.getContext("2d").drawImage(img, 0, 0, w, h);
+  cb(cv.toDataURL("image/jpeg", .7));
+ };
+ rd.readAsDataURL(file);
+}
+
+function steps() {
+ if (!task) return [];
+ const cfg = CONF.tasks[task], ui = TASK_UI[task] || {};
+ const nm = (t, d) => String(t || d).replace(/（.*?）/g, "");
+ const out = [ {
+  label: "選任務",
+  ok: true,
+  at: "tasks"
+ } ];
+ if (cfg.needSub) out.push({
+  label: task === "B" ? "自備類型" : "作為類型",
+  ok: !!subtype,
+  at: "card-sub"
+ });
+ if (cfg.multi) {
+  const tot = Object.keys(counts).reduce((a, x) => a + counts[x], 0);
+  out.push({
+   label: "件數",
+   ok: tot >= 1,
+   at: "card-items"
+  });
+ }
+ if (cfg.needLodging) out.push({
+  label: "旅宿名稱",
+  ok: !!$("lodging").value.trim(),
+  at: "card-lodging"
+ });
+ out.push({
+  label: nm(ui.p1, "主要照片"),
+  ok: !!ph1,
+  at: "box1"
+ });
+ if (cfg.needProof) out.push({
+  label: nm(ui.p2, "證明照片"),
+  ok: !!ph2,
+  at: "box2"
+ });
+ return out;
+}
+
+function goMissing() {
+ const m = steps().filter(x => !x.ok)[0], el = m && $(m.at);
+ if (!el) return;
+ const card = el.closest(".card") || el;
+ window.scrollTo({
+  top: card.getBoundingClientRect().top + window.scrollY - $("prog").offsetHeight - 10,
+  behavior: "smooth"
+ });
+}
+
+function renderProg() {
+ const box = $("prog");
+ if (!task && !booted) {
+  box.classList.remove("show");
+  return;
+ }
+ const st = steps();
+ if (!st.length) {
+  $("prog-n").textContent = "";
+  $("prog-m").innerHTML = "<b>先選一條任務</b>，下面的欄位會跟著換";
+  $("prog-b").innerHTML = "";
+  box.classList.add("show");
+  return;
+ }
+ const ok = st.filter(x => x.ok).length;
+ const miss = st.filter(x => !x.ok).map(x => x.label);
+ $("prog-n").textContent = ok + " / " + st.length + " 完成";
+ $("prog-m").innerHTML = miss.length ? "還差：<b>" + miss.map(esc).join("、") + "</b>" : "都填好了，可以送出";
+ $("prog-b").innerHTML = st.map(x => '<i class="' + (x.ok ? "on" : "") + '"></i>').join("");
+ box.classList.add("show");
+}
+
+function check() {
+ if (task && CONF.tasks[task] && CONF.tasks[task].multi) updTotal();
+ refreshPreStamp();
+ renderProg();
+ const st = steps();
+ $("send").disabled = !st.length || st.some(x => !x.ok);
+}
+
+let WID = "", WID_FOR = "";
+
+function widFor(body) {
+ const key = JSON.stringify(body);
+ if (!WID || key !== WID_FOR) {
+  WID = Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  WID_FOR = key;
+ }
+ return WID;
+}
+
+let sending = false;
+
+async function send() {
+ if (sending) return;
+ sending = true;
+ const btn = $("send");
+ sendState(true);
+ const fb = $("sendfail");
+ if (fb) fb.style.display = "none";
+ try {
+  const body = {
+   action: "submit",
+   displayName: uname,
+   task,
+   subtype: CONF.tasks[task].needSub ? subtype : "",
+   items: CONF.tasks[task].multi ? counts : null,
+   storeCode: CONF.tasks[task].needStore ? storeCodeNow() : "",
+   lodging: CONF.tasks[task].needLodging ? $("lodging").value.trim() : "",
+   photoContainer: ph1,
+   photoProof: ph2,
+   eInvoice: $("einv-check").checked,
+   note: $("note").value.trim(),
+   clientVersion: VERSION
+  };
+  body.wid = widFor(body);
+  const d = await api(body);
+  if (d.ok) {
+   $("form").style.display = "none";
+   $("status").style.display = "none";
+   $("head").style.display = "none";
+   $("prog").classList.remove("show");
+   $("done").classList.add("show");
+   try {
+    window.scrollTo({
+     top: 0,
+     behavior: "auto"
+    });
+   } catch (e) {
+    window.scrollTo(0, 0);
+   }
+   $("done-t").textContent = d.status === "通過" ? "任務完成！" : "上傳成功";
+   $("done-m").textContent = d.msg || "";
+   const cfgD = CONF.tasks[task] || {};
+   const rows = [ [ "任務", cfgD.name || "" ] ];
+   if (cfgD.needStore) {
+    const code = storeCodeNow().toUpperCase();
+    const hit = (STORES || []).filter(x => String(x.code).toUpperCase() === code)[0];
+    rows.push([ "店家", code ? (hit ? hit.name : "") + "　" + code : "未填（本次無戳印）" ]);
+   }
+   if (cfgD.needLodging) rows.push([ "旅宿", $("lodging").value.trim() ]);
+   if (cfgD.needSub && subtype) rows.push([ "類型", CONF.subtypes[subtype] || "" ]);
+   if (cfgD.multi) {
+    const parts = Object.keys(CONF.itemKinds).filter(k => counts[k] > 0).map(k => CONF.itemKinds[k] + " ×" + counts[k]);
+    if (parts.length) rows.push([ "回報件數", parts.join("、") ]);
+   }
+   if (d.serial) rows.push([ "編號", d.serial, "mono" ]);
+   $("done-sum").innerHTML = rows.map(r => '<div class="r"><div class="k">' + esc(r[0]) + "</div>" + '<div class="v' + (r[2] ? " " + r[2] : "") + '">' + esc(r[1]) + "</div></div>").join("");
+   const sp = d.stamp;
+   if (sp && sp.ok) {
+    const nth = (window.STAMP_N || 0) + 1;
+    $("done-stamp").className = "stamp-pre" + (sp.cat === "self" ? "" : " brown");
+    $("done-ring").innerHTML = preSeal(sp.name, sp.cat);
+    $("done-stamp-txt").innerHTML = "審核通過後將獲得<br><b>「" + esc(sp.name) + "」戳印</b><br>" + '<span class="why">你的第 ' + nth + " 枚・屆時於「我的紀錄」顯示</span>";
+    $("done-stamp").style.display = "flex";
+   } else {
+    $("done-stamp").style.display = "none";
+   }
+  } else {
+   failNow(d.error || "送出失敗，請再試一次");
+   sendState(false);
+   sending = false;
+  }
+ } catch (err) {
+  failNow("網路連線失敗，請確認訊號後再試一次。\n（你填的內容還在，訊號恢復後直接再按一次送出）");
+  sendState(false);
+  sending = false;
+ }
+}
+
+function failNow(msg) {
+ const box = $("sendfail");
+ if (!box) {
+  alert(msg);
+  return;
+ }
+ box.innerHTML = esc(String(msg)).replace(/\n/g, "<br>") + (/版本/.test(String(msg)) ? '<button type="button" class="rl" onclick="location.reload()">重新載入頁面</button>' : "");
+ box.style.display = "block";
+ try {
+  box.scrollIntoView({
+   block: "center",
+   behavior: "smooth"
+  });
+ } catch (e) {
+  box.scrollIntoView();
+ }
+}
+
+function closeWin() {
+ if (liff.isInClient()) liff.closeWindow();
+}
+
+(function() {
+ const m = location.search.match(/[?&]s=([^&]+)/);
+ if (m) window.addEventListener("load", () => {
+  const el = $("store");
+  if (el) {
+   try {
+    el.value = decodeURIComponent(m[1]);
+   } catch (e) {}
+   chkStore();
+  }
+ });
+})();
+
+function initToTop() {
+ if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initToTop, {
+   once: true
+  });
+  return;
+ }
+ var el = document.getElementById("totop");
+ if (!el) return;
+ var KEY = "totop-pos";
+ var drag = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+ function place(side, top) {
+  el.style.left = side === "L" ? "16px" : "";
+  el.style.right = side === "L" ? "" : "16px";
+  if (top != null && !isNaN(top)) {
+   var max = window.innerHeight - 56 - 8;
+   el.style.top = Math.min(Math.max(top, 8), max > 8 ? max : 8) + "px";
+   el.style.bottom = "";
+  }
+ }
+ try {
+  var v = (localStorage.getItem(KEY) || "").split(",");
+  if (v[0] === "L" || v[0] === "R") place(v[0], v[1] ? parseInt(v[1], 10) : null);
+ } catch (e) {}
+ function onScroll() {
+  var y = window.scrollY || document.documentElement.scrollTop || 0;
+  el.classList.toggle("on", y > 200);
+ }
+ window.addEventListener("scroll", onScroll, {
+  passive: true
+ });
+ onScroll();
+ el.addEventListener("pointerdown", function(e) {
+  drag = true;
+  moved = false;
+  sx = e.clientX;
+  sy = e.clientY;
+  var r = el.getBoundingClientRect();
+  ox = r.left;
+  oy = r.top;
+  try {
+   el.setPointerCapture(e.pointerId);
+  } catch (err) {}
+ });
+ el.addEventListener("pointermove", function(e) {
+  if (!drag) return;
+  var dx = e.clientX - sx, dy = e.clientY - sy;
+  if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+  moved = true;
+  el.style.left = ox + dx + "px";
+  el.style.right = "";
+  el.style.top = oy + dy + "px";
+  el.style.bottom = "";
+ });
+ function end() {
+  if (!drag) return;
+  drag = false;
+  if (!moved) {
+   try {
+    window.scrollTo({
+     top: 0,
+     behavior: "smooth"
+    });
+   } catch (e) {
+    window.scrollTo(0, 0);
+   }
+   return;
+  }
+  var r = el.getBoundingClientRect();
+  var side = r.left + r.width / 2 < window.innerWidth / 2 ? "L" : "R";
+  var top = Math.round(r.top);
+  place(side, top);
+  try {
+   localStorage.setItem(KEY, side + "," + top);
+  } catch (e) {}
+ }
+ el.addEventListener("pointerup", end);
+ el.addEventListener("pointercancel", end);
+}
+
+initToTop();
+</script>
+
+<button id="totop" type="button" aria-label="回到最上面">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V6"></path><path d="m5.5 12.5 6.5-6.5 6.5 6.5"></path></svg>
+</button>
+<script src="../s/deco.js?v=1"></script>
+<script>boot();</script>
+</body>
+</html>

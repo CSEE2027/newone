@@ -1,0 +1,46 @@
+
+:root{--dm:0}
+html{-webkit-text-size-adjust:100%}
+body{padding:0;font-family:"Noto Sans TC",-apple-system,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:480px;position:relative}
+.kv{width:100%;margin:0}
+.ar{display:block;flex:none;object-fit:contain;max-width:none}
+input[type=text],textarea,button{font-family:inherit;color:inherit}
+input[type=text]{font-size:18px}
+textarea{font-size:16px;line-height:1.6;min-height:96px}
+.br,.wb,.mi{display:none}
+.em,.im,.gi,.wi,.av{display:flex;align-items:center;justify-content:center;flex:none}
+.task .em{width:auto;height:auto}
+.task.done{opacity:1}
+.guide,.hint,.g-lead,.g-it,.note-opt,.pt-note,.stamp-pre .body,.h-p,.h-a,.h-step .hd,.sd-tx,.cp-tip,.rj-r,.rj-n{text-wrap:pretty}
+.guide{background:none;padding:0;margin:0 0 13px;font-size:15.500px;line-height:1.65;color:inherit}
+.guide b,.g-it b{color:inherit}
+.hint,.einv-s,.flbl,.stamp-pre .why,.done-note,.done-sum .k,.done-sum .v,.cp .ct,.gift .gc,.ms .d,.st .dt,.sd-p,.sd-sub,.sd-state,.sd-row,.sd-tip,.ms-tx .de,.ms-warn,.h-a,.h-step .hd,.g-it,.legend,.prog-foot,.prog-note,.bk-s,.rec .t,.rsn,.steps span,.cp-tip,.cpst,.org,.mno,.st-more .dt{font-size:14.500px;line-height:1.55;color:inherit}
+.org{font-size:13.500px;line-height:1.8;margin:26px auto 0;padding-bottom:28px;letter-spacing:0}
+.card>div[style]{font-size:15.500px!important;line-height:1.65!important;margin:0 0 13px!important;color:inherit!important}
+.card>div[style] b{color:inherit!important}
+.shot .ic{display:flex;justify-content:center;line-height:1}
+.shot .ic img{width:52px;height:52px}
+.shot .tx{color:inherit}
+.shot.has{position:relative}
+.shot img.ph,.shot.has img{max-height:270px}
+.q{display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;line-height:1}
+.stamp-pre .why{display:inline-block;text-wrap:balance}
+.stamp-pre .ring{width:auto;height:auto}
+.done-box .tick{width:auto;height:auto;background:none;border-radius:0}
+.done-box .tick .ar{width:210px;height:auto}
+.h-ab svg,#totop svg{flex:none}
+.rec{display:block;padding:0}
+.bb{display:flex;justify-content:space-between;gap:10px;position:relative}
+.bb>div:first-child{min-width:0}
+.rst{color:inherit;text-align:center;align-self:flex-start;flex:none}
+.wn{font-weight:inherit}
+.gift>div:nth-child(2){flex:1;min-width:0}
+.gift .gc{white-space:nowrap;font-size:14px}
+.kd,.kd.code,.kd.goods{background:none;padding:0;margin:0;color:#1B5480;font-size:14px}
+.lv1,.lv0{color:inherit;font-weight:700}
+.bi-dots i{font-style:normal}
+.st{gap:0}
+.st img.seal{display:block}
+.btn,.swap,.fold-i,.pt-btn,.act,.bqr,.bsend,.rj-b,.gift button{cursor:pointer}
+@media (max-width:365px){.t-A .em{transform:scale(.9)}}
